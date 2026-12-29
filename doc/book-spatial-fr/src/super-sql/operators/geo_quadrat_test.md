@@ -55,7 +55,7 @@ choisissez moins de quadrats.
 
 **Concordance avec spatstat.** Sur un rectangle, chaque nombre concorde à 1e-11 près en valeur relative. Sur un
 polygone, spatstat découpe les quadrats avec polyclip, qui arrondit les coordonnées à des entiers de sa propre échelle :
-ses aires s'écartent alors jusqu'à 5e-9, et son X2 aussi. L'extension effectue au contraire un découpage exact
+ses aires s'écartent alors jusqu'à 5e-9, et son X2 aussi. Le package effectue au contraire un découpage exact
 (algorithme de Sutherland et Hodgman). Ses aires concordent avec celles de GEOS à 1e-13 près, et son X2 concorde à 1e-12
 près avec le test calculé dans R à partir de ces aires, et à 2e-7 près avec celui de spatstat lui-même.
 

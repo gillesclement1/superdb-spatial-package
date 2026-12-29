@@ -1,6 +1,6 @@
 # TL;DR
 
-Skim these one liners to get the gist of what the extension can do.  They
+Skim these one liners to get the gist of what the package can do.  They
 run in the directory of the library files (see [Installation](install.md)),
 and take longitude then latitude, in degrees.  `-s` prints the results as
 text; without it, `super` writes its binary format when the output is not a

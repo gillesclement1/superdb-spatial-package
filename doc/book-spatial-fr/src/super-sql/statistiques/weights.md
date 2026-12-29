@@ -19,7 +19,7 @@ indiquez toujours la matrice employée pour obtenir un résultat.
 ## Les pondérations dans une table {#weights-in-a-table}
 
 Chaque statistique d'autocorrélation compare chaque unité à ses voisines. Les voisines et leurs poids forment une
-**matrice de pondérations spatiales**, creuse, c'est-à-dire presque entièrement nulle. L'extension n'en conserve que les
+**matrice de pondérations spatiales**, creuse, c'est-à-dire presque entièrement nulle. Le package n'en conserve que les
 cellules non nulles, sous forme de lignes `{wid, i, j, w}` d'une table unique, `geo_weights`, que partagent toutes les
 matrices de la base de données : `wid` nomme la matrice, `j` est une voisine de `i`, et `w` son poids. Cette table est
 l'équivalent de l'objet `listw` de R : elle est construite une seule fois, puis conservée ; chaque statistique la lit,

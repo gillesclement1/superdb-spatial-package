@@ -60,7 +60,7 @@ n'est nécessaire.
 L'opérateur normalise les sommes par la pondération du point le plus proche, afin d'éviter tout dépassement inférieur de
 capacité. spatstat calcule au contraire les sommes telles quelles ; lorsque le total devient inférieur à 8 fois
 l'epsilon machine (un seuil qui dépend de l'unité des coordonnées), il attribue à `p` la catégorie du point le plus
-proche. L'extension calcule effectivement `p`. Un lieu où la densité des témoins est nulle n'a aucun `rr` fini, et une
+proche. Le package calcule effectivement `p`. Un lieu où la densité des témoins est nulle n'a aucun `rr` fini, et une
 cible sans aucun point à moins de 8 `<sigma>` n'a aucun `p` : un tel lieu produit une erreur, et les autres lieux sont
 calculés. Moins de 2 points, ou une seule catégorie, produisent une erreur ; `case` doit valoir true ou false.
 
@@ -84,7 +84,7 @@ vaut null ; si aucun `cv` n'est fini, l'opérateur renvoie une erreur.
 de spatstat, transposés en conique conforme de Lambert du Québec : amacrine (294 points), les chênes noirs et rouges
 de Lansing Woods (481) et des nids de fourmis (97, dans un polygone). Le script compare p, rr et leurs versions
 normalisées aux points pour 7 largeurs de bande, en 160 cibles, ainsi que les 32 scores de bw.relrisk par les deux
-méthodes : tous concordent à 6e-11 près en valeur relative. Les écarts proviennent de la projection : l'extension et
+méthodes : tous concordent à 6e-11 près en valeur relative. Les écarts proviennent de la projection : le package et
 PROJ diffèrent de quelques nanomètres, et l'exposant du noyau, d² / 2 sigma², amplifie ces écarts lorsque sigma est
 petit. Avec les mêmes coordonnées, l'écart se réduit à 6e-14.
 

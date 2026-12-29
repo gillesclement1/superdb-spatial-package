@@ -183,7 +183,7 @@ Le rectangle englobant, sous forme de polygone (un point est sa propre enveloppe
 
 Différence avec PostGIS : l'anneau part de (xmin ymin) et passe par (xmin ymax), comme avec `ST_MakeEnvelope`.
 PostGIS produit le même anneau, mais réduit un rectangle englobant dégénéré (une ligne verticale ou horizontale) à
-une ligne ; l'extension renvoie toujours un polygone.
+une ligne ; le package renvoie toujours un polygone.
 
 Exemple :
 

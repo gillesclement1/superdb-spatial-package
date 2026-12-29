@@ -1,13 +1,13 @@
 # Installation
 
 >[!WARNING]
-> **Prototype 3.0.**  This book describes the extension as two SuperSQL packages, `spatial` and `postgis`, that a
+> **Prototype 3.0.**  This book describes the library as two SuperSQL packages, `spatial` and `postgis`, that a
 > query loads with `import`.  Packages and imports come from a pull request to SuperDB,
 > [superdb/super#7807](https://github.com/superdb/super/pull/7807), which is **not merged yet**: until it is, you
 > build SuperDB from that pull request.  Names and steps may still change.  The stable version, 2.x, loads its
 > files with `-I` and has [its own book](https://gillesclement1.github.io/superdb-spatial-extension/).
 
-The extension needs two things: a SuperDB `super` command that knows packages, and the packages themselves.
+Running the packages takes two things: a SuperDB `super` command that knows packages, and the packages themselves.
 
 ## SuperDB with Packages (Temporary)
 
@@ -26,7 +26,7 @@ go build -o super ./cmd/super
 Put `./super` first in your `PATH`.  `super get -h` tells you that you have the right build.
 
 >[!IMPORTANT]
-> This step is temporary, and the build is not yet enough for the whole extension:
+> This step is temporary, and the build is not yet enough for the whole library:
 > - The library also relies on functions of an experimental Rust engine (`reduce`, `pairs`, `map` with arguments,
 >   see [The current way](#the-current-way-2x-with--i) below), and the Go engine of the pull request stops on the
 >   named geometry types.  On that build, `super get`, `import` and the functions that need neither (such as

@@ -1,6 +1,6 @@
 # Requêtes sur les géométries typées {#queries-on-typed-geometries}
 
-Dans l'extension (`geo-types.spq`), une géométrie prend l'une de deux formes :
+Dans le package (`geo-types.spq`), une géométrie prend l'une de deux formes :
 
 - la forme GeoJSON, un enregistrement dont le genre figure sous forme de chaîne dans le champ `type` ;
 - la forme typée, une valeur d'un type nommé par genre (`Point`, `MultiPoint`, `LineString`, `MultiLineString`,
@@ -24,7 +24,7 @@ type "spatial.Point"={coordinates:"spatial.Position",bbox?:"spatial.BBox",foreig
 ```
 
 Une géométrie GeoJSON peut porter d'autres membres que `type`, `coordinates`, `geometries` et `bbox` : ce sont les
-« membres étrangers » du RFC 7946, comme `crs`. L'extension les conserve tels quels dans le champ facultatif
+« membres étrangers » du RFC 7946, comme `crs`. Le package les conserve tels quels dans le champ facultatif
 `foreign`, un enregistrement de type `any` (le type le plus général de SuperDB, `super(all)`). Chaque géométrie conserve
 ainsi ses propres membres et leurs types. Le champ est absent lorsque la géométrie n'a aucun membre étranger.
 `spatial.untyped` rétablit ces membres à leur emplacement d'origine :
@@ -114,7 +114,7 @@ directement.
 ## Couches fusionnées {#fused-layers}
 
 `fuse` attribue un type unique à toutes les lignes d'une couche. Un membre présent sur certaines lignes seulement (un
-`bbox`, un `id`, un membre étranger) devient alors `missing` sur les autres. Sous l'une ou l'autre forme, l'extension
+`bbox`, un `id`, un membre étranger) devient alors `missing` sur les autres. Sous l'une ou l'autre forme, le package
 interprète un membre `missing` comme absent, jamais comme une erreur ni comme une valeur :
 
 ```mdtest-command dir=lib
@@ -153,8 +153,8 @@ type "spatial.Polygon"={coordinates:[["spatial.Position"]],bbox?:"spatial.BBox",
 
 Un fichier Parquet ne comporte qu'un seul schéma. Les lignes dont les membres diffèrent doivent donc d'abord être
 fusionnées (`fuse`), et un membre présent sur certaines lignes seulement, comme un membre étranger `crs` ou une
-`bbox`, prend la valeur `null` sur les autres. L'extension conserve tel quel un membre étranger `null`, puisqu'elle
-lit sa valeur sans la modifier ; elle interprète en revanche une bbox `null` comme absente :
+`bbox`, prend la valeur `null` sur les autres. Le package conserve tel quel un membre étranger `null`, puisqu'il
+lit sa valeur sans la modifier ; il interprète en revanche une bbox `null` comme absente :
 
 ```mdtest-command dir=lib
 super -f parquet -c "import spatial values {fid:1, geometry:{type:'Point',coordinates:[1,2],crs:'EPSG:4326'}}, {fid:2, geometry:{type:'Point',coordinates:[3,4]}} | values {fid, geometry:spatial.untyped(spatial.typed(geometry))} | fuse" | super -j -c "import spatial values {fid, geometry:spatial.untyped(spatial.typed(geometry))}" -
@@ -164,7 +164,7 @@ super -f parquet -c "import spatial values {fid:1, geometry:{type:'Point',coordi
 {"fid":2,"geometry":{"type":"Point","coordinates":[3,4],"crs":null}}
 ```
 
-Une colonne écrite sans son champ `type` (par un autre outil, ou par une version antérieure de l'extension) peut
+Une colonne écrite sans son champ `type` (par un autre outil, ou par une version antérieure de la bibliothèque) peut
 être typée d'après son genre connu, avec `spatial.typed_as(g, kind)` ; là encore, une bbox `null` est interprétée comme
 absente :
 

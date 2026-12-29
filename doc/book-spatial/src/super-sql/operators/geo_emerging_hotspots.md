@@ -74,7 +74,7 @@ hot spot intensifies when its Gi* rises; a cold spot intensifies when its Gi* fa
 | … otherwise | `sporadic` |
 | none of these | `no pattern detected` |
 
-The order of the rows is the extension's; where two of ArcGIS's definitions overlap, its documentation does not say
+The order of the rows is the package's; where two of ArcGIS's definitions overlap, its documentation does not say
 which comes first, and the table gives our reading:
 
 1. ArcGIS's `persistent` (90 % of the times hot, no trend) does not mention the final time, and its `historical` is
@@ -95,9 +95,9 @@ from ArcGIS's where sfdep's code departs from the definitions it follows:
 - the trend's p-value is compared with `<` for intensifying hot spots and `<=` elsewhere; the class is spelled
   `oscilating`.
 
-Validation: on 51 polygons over 8 times, Gi* within 1e-13 of sfdep's; with the extension's draws written again in
+Validation: on 51 polygons over 8 times, Gi* within 1e-13 of sfdep's; with the package's draws written again in
 R, sfdep's own classify_hotspot gives the same class for every place (rules `"sfdep"`), tau within 1.2e-7 (Kendall computes in
-single precision); and sfdep's own p_sim (R's generator) is within the Monte Carlo error of the extension's.
+single precision); and sfdep's own p_sim (R's generator) is within the Monte Carlo error of the package's.
 Measured on the 1,281 municipalities over 10 years (synthetic values, an emerging cluster around Montréal), k 1,
 199 permutations: 4 s and 75 MB (sfdep: 1.6 min); Gi* within 1.2e-11 of sfdep's; with rules `"sfdep"`, 91.6 % of
 the classes the same as sfdep's, as many as between two runs of sfdep with two seeds (91.1 %): at a threshold of 0.01 with 199

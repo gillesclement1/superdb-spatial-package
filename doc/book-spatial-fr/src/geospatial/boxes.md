@@ -69,7 +69,7 @@ sur 18, dont 4 sont de fausses candidates : leurs rectangles englobants s'inter
 Dans une base de données comme PostGIS, les rectangles englobants alimentent un *index spatial*, une structure
 arborescente de rectangles englobants maintenue à côté de la table ; le planificateur de requêtes la parcourt avant de
 lire la moindre ligne. SuperDB n'offre ni une telle structure ni de planificateur de requêtes capable d'exploiter une
-condition spatiale. L'extension conserve donc les deux étapes, mais les exprime au moyen des opérations que SuperDB
+condition spatiale. Le package conserve donc les deux étapes, mais les exprime au moyen des opérations que SuperDB
 exécute efficacement :
 - **le rectangle englobant comme donnée** : une géométrie peut porter son rectangle englobant, et les prédicats le
   lisent

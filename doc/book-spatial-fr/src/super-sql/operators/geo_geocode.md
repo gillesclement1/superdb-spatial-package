@@ -16,7 +16,7 @@ sh scripts/geo-geocode-ai.sh DATABASE INPUT OUTPUT
 ```
 
 Bibliothèque : `geo-geocode.spq` (seule). Équivalents PostGIS : l'extension `postgis_tiger_geocoder`, avec
-`geocode(address)` et `normalize_address(address)`, qui couvrent les États-Unis ; l'extension, elle, couvre les
+`geocode(address)` et `normalize_address(address)`, qui couvrent les États-Unis ; le package, lui, couvre les
 adresses du Québec.
 
 La base repose sur le **Référentiel québécois des adresses** (RQA) du ministère des Ressources naturelles et des

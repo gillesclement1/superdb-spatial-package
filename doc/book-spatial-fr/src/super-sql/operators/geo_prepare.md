@@ -2,7 +2,7 @@
 
 *Opérateur*
 
-Prépare une couche de polygones sous forme de tables, qui tiennent lieu d'index spatial pour l'extension
+Prépare une couche de polygones sous forme de tables, qui tiennent lieu d'index spatial pour le package
 
 ## Synopsis {#synopsis}
 

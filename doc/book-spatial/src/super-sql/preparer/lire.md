@@ -1,6 +1,6 @@
 # Reading Data
 
-Getting geometries into SuperDB in a shape the rest of the extension reads:
+Getting geometries into SuperDB in a shape the rest of the package reads:
 GeoJSON values, or their typed form, in WGS 84 longitude and latitude (see [Types](../types.md) and
 [Queries on Typed Geometries](../typed-geometries.md)).
 

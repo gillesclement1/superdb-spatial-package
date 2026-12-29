@@ -25,11 +25,11 @@ SuperDB way, an index made of tables and a join on equal keys.  In the SuperDB b
 > The planner sees `ST_Contains`, which carries a hidden `&&` (the boxes overlap) test, and turns the join into a
 > search of the GiST index (an R-tree of the regions' bounding boxes) for each point, then the exact test in GEOS
 > on each candidate.  The query says *what*; the index and the planner decide *how*.  SuperDB has no planner for
-> that kind of condition, so the extension spells out the steps.
+> that kind of condition, so the package spells out the steps.
 
 ## A Predicate in the Join Condition
 
-The extension has the predicate as a scalar function,
+The package has the predicate as a scalar function,
 [spatial.contains](super-sql/functions/st_predicates.md), and SuperDB accepts it
 in a join condition.  The examples use two adjacent squares and four points:
 inside West, on the shared side, outside both, inside East.
@@ -172,7 +172,7 @@ pass the first.
 ### The SuperDB Way: an Index Made of Tables, a Join on Equal Keys
 
 A join on *equal keys* is what SuperDB runs well: a hash join over whole
-columns.  The extension therefore turns the spatial index into tables, and
+columns.  The package therefore turns the spatial index into tables, and
 the predicate into joins on keys:
 1. **prepare** the polygons once,
    [spatial.prepare_locate](super-sql/operators/geo_locate.md): their boxes get
@@ -242,7 +242,7 @@ The zones that lie within a region: two layers of polygons.
 > JOIN regions AS m ON ST_Within(z.geom, m.geom);
 > ```
 
-The extension has no scalar predicate for two polygons (`spatial.within` of two
+The package has no scalar predicate for two polygons (`spatial.within` of two
 polygons returns an error that points to the operators): a polygon pair can
 cost as much as all the edges of both.  The steps are the same as for
 points:
@@ -301,7 +301,7 @@ intersections (`ST_Area(ST_Intersection(…))`), with
 
 ## Side by Side
 
-| | PostGIS | Extension |
+| | PostGIS | Package |
 |---|---|---|
 | Index | `CREATE INDEX … USING GIST`, kept up to date | prepare operators: ordinary tables, built again after a change |
 | Candidates | R-tree search, chosen by the planner | join on grid keys or on boxes, written in the query |

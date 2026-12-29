@@ -66,7 +66,7 @@ Autres sources d'erreur :
 - **Les mètres de Web Mercator ne sont pas des mètres au sol.** Une distance ou une superficie mesurée sur des
   coordonnées EPSG:3857 est celle de la carte : à 46,8° N, une superficie y paraît plus de deux fois trop grande (voir
   [Mesurer sur une Terre courbe](measuring.md#areas)).
-- **L'extension lit un petit repère local comme des degrés.** Elle mesure des coordonnées projetées qui restent toutes
+- **Le package lit un petit repère local comme des degrés.** Il mesure des coordonnées projetées qui restent toutes
   sous 360 comme une longitude et une latitude, sans signaler d'erreur (voir
   [Dans quel système est une géométrie ?](coordinates.md#which-system-is-a-geometry-in)).
 - **Un polygone non valide produit une superficie fausse, sans erreur** (voir

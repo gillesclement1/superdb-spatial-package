@@ -1,7 +1,7 @@
 # Installation {#installation}
 
 >[!WARNING]
-> **Prototype 3.0.** Ce livre présente l'extension sous la forme de deux packages SuperSQL, `spatial` et `postgis`,
+> **Prototype 3.0.** Ce livre présente la bibliothèque sous la forme de deux packages SuperSQL, `spatial` et `postgis`,
 > qu'une requête charge avec `import`. Les packages et les imports viennent d'une demande de tirage (*pull request*)
 > à SuperDB, [superdb/super#7807](https://github.com/superdb/super/pull/7807), **qui n'est pas encore fusionnée** :
 > d'ici là, il faut compiler SuperDB à partir de cette demande. Les noms et les étapes peuvent encore changer. La
@@ -27,7 +27,7 @@ go build -o super ./cmd/super
 Placez `./super` en tête de votre `PATH`. Si `super get -h` répond, vous avez la bonne compilation.
 
 >[!IMPORTANT]
-> Cette étape est temporaire, et cette compilation ne suffit pas encore à toute l'extension :
+> Cette étape est temporaire, et cette compilation ne suffit pas encore à toute la bibliothèque :
 > - La bibliothèque s'appuie aussi sur des fonctions d'un moteur Rust expérimental (`reduce`, `pairs`, `map` avec
 >   arguments ; voir [La voie actuelle](#the-current-way-2x-with--i) plus bas), et le moteur Go de la demande
 >   s'arrête sur les types nommés des géométries. Avec cette compilation, `super get`, `import` et les fonctions qui

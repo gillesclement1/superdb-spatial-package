@@ -29,7 +29,7 @@ Library: `geo-types.spq`.  PostGIS equivalents: none for the forms (PostGIS has 
 A geometry has two forms (see [Queries on Typed Geometries](../typed-geometries.md)): the GeoJSON form, a record
 whose kind is the string of its `type` field, and the typed form, a value of a named type per kind (`Point` …
 `GeometryCollection`), whose kind is the name of its type and whose coordinates are `float64`.  Every function of
-the extension takes either form.  `spatial.typed` and `spatial.untyped` move one geometry between them, and
+the package takes either form.  `spatial.typed` and `spatial.untyped` move one geometry between them, and
 `spatial.foreign` reads the members of a geometry that GeoJSON does not define (`crs`, …); the
 [Queries on Typed Geometries](../typed-geometries.md) page shows them.  This page gives the others.
 

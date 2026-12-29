@@ -1,6 +1,6 @@
 # Differences with PostGIS
 
-PostGIS is the reference for spatial SQL, and the extension follows its
+PostGIS is the reference for spatial SQL, and the package follows its
 names wherever it can.  The differences come from the
 [algebraic data model](adm.md) (in the SuperDB book:
 [The Algebraic Data Model](https://superdb.org/adm.html)) and from
@@ -67,7 +67,7 @@ of the coordinates (bounding box, `spatial.expand`, affine transformations,
 In PostGIS, `CREATE INDEX … USING GIST (geom)` builds an R-tree of the
 bounding boxes, and the planner uses it by itself when a query tests
 `ST_Intersects` or `ST_Contains`.  The preparation operators of the
-extension ([spatial.prepare](super-sql/operators/geo_prepare.md),
+package ([spatial.prepare](super-sql/operators/geo_prepare.md),
 `spatial.prepare_locate`, `spatial.prepare_area`, `spatial.prepare_valid`) play the same
 part, in another way:
 - **a grid instead of a tree.**  Boxes, edges and bands are given keys in a
@@ -128,7 +128,7 @@ PostGIS and in SuperDB, step by step.
 
 ## Correspondence
 
-| PostGIS | Extension |
+| PostGIS | Package |
 |---|---|
 | `CREATE INDEX … USING GIST` | [spatial.prepare, spatial.prepare_locate, spatial.prepare_area, spatial.prepare_lines, spatial.prepare_valid](super-sql/operators/geo_prepare.md) |
 | `ST_Intersects`, `ST_Contains` (point, polygon), on whole layers | [spatial.locate](super-sql/operators/geo_locate.md) |

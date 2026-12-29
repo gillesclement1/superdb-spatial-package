@@ -81,7 +81,7 @@ L'ajustement reproduit la méthode par défaut de gstat : les moindres carrés 
 (`attr(fit, "SSErr")` de gstat). Pour une portée donnée, `nugget` et `psill` se calculent par moindres carrés linéaires.
 L'opérateur recherche la portée sur une grille de 241 valeurs, de 1/1000 à 100 fois la plus grande distance, puis
 l'affine par la méthode du nombre d'or. gstat procède au contraire par itérations à partir des valeurs de départ données
-à vgm() et peut s'arrêter prématurément (il émet alors l'avertissement « No convergence ») ; la recherche de l'extension
+à vgm() et peut s'arrêter prématurément (il émet alors l'avertissement « No convergence ») ; la recherche du package
 atteint le minimum, et son `sse` ne dépasse donc jamais celui de gstat. `at_limit` est vrai lorsque la meilleure portée
 se situe à une extrémité de la grille : le modèle ne convient pas à ces classes (aucun palier dans les distances, ou
 aucune structure). Moins de 3 classes, ou une classe dont `np` vaut 0, dont `dist` vaut 0 ou dont `gamma` est négatif,
@@ -176,7 +176,7 @@ super -s -c "import spatial values {lon, lat, v:z} | spatial.variogram 32198, 20
 
 À partir de la meilleure de six valeurs de départ, gstat donne, pour le modèle sphérique, psill 314,0254, portée
 6 468 m et sse 0,0173587 (le même minimum, à sa tolérance près). Pour le modèle gaussien, il donne psill 335,6951,
-portée 3 180 m et sse 0,0080980, que l'extension améliore à 0,0071014. Les deux placent l'effet de pépite à 0 : les
+portée 3 180 m et sse 0,0080980, que le package améliore à 0,0071014. Les deux placent l'effet de pépite à 0 : les
 stations proches les unes des autres mesurent presque la même valeur.
 
 ## Usages courants {#common-uses}

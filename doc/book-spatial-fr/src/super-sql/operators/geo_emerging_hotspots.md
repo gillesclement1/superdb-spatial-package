@@ -81,7 +81,7 @@ valeur p ≤ seuil. Un point chaud s'intensifie quand son Gi* monte ; un point
 | … sinon | `sporadic` |
 | aucun de ces cas | `no pattern detected` |
 
-Les lignes suivent l'ordre d'évaluation de l'extension. Là où deux définitions d'ArcGIS se recoupent, sa
+Les lignes suivent l'ordre d'évaluation du package. Là où deux définitions d'ArcGIS se recoupent, sa
 documentation ne précise pas laquelle l'emporte ; le tableau donne alors notre lecture :
 
 1. Le `persistent` d'ArcGIS (chaud 90 % des temps, sans tendance) ne mentionne pas le dernier temps, et son
@@ -106,10 +106,10 @@ s'inspire :
 - sfdep compare la valeur p de la tendance avec `<` pour les points chauds en intensification, et avec `<=`
   ailleurs ; la classe s'écrit `oscilating`.
 
-Validation : sur 51 polygones et 8 temps, le Gi* concorde avec celui de sfdep à 1e-13 près. Avec les tirages de
-l'extension réécrits en R, la fonction classify_hotspot de sfdep elle-même donne la même classe pour chaque lieu
+Validation : sur 51 polygones et 8 temps, le Gi* concorde avec celui de sfdep à 1e-13 près. Avec les tirages du
+package réécrits en R, la fonction classify_hotspot de sfdep elle-même donne la même classe pour chaque lieu
 (règles `"sfdep"`), et tau concorde à 1,2e-7 près (Kendall calcule en simple précision). Le p_sim propre à sfdep
-(générateur de R) reste, lui, dans l'erreur de Monte-Carlo de celui de l'extension. Nous avons aussi mesuré
+(générateur de R) reste, lui, dans l'erreur de Monte-Carlo de celui du package. Nous avons aussi mesuré
 l'opérateur sur les 1 281 municipalités et 10 ans (valeurs synthétiques, avec une grappe émergente autour de
 Montréal), avec k 1 et 199 permutations : 4 s et 75 Mo, contre 1,6 min pour sfdep. Le Gi* concorde avec celui de
 sfdep à 1,2e-11 près. Avec les règles `"sfdep"`, 91,6 % des classes sont identiques à celles de sfdep, soit autant

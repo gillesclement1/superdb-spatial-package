@@ -60,5 +60,5 @@ référence, les unités, la validité d'un polygone, les paires de formes qu'un
 **Hypothèse clé** les signalent.
 
 Le [Glossaire](../glossary.md) définit les termes du domaine et donne leurs équivalents PostGIS et ISO. Les cartes
-sont produites par SuperDB au moyen de l'extension spatiale pour SuperDB, à partir des extraits du dossier `data/` ;
+sont produites par SuperDB au moyen du package spatial pour SuperDB, à partir des extraits du dossier `data/` ;
 le script de chaque carte se trouve dans le dossier [`scripts/maps/`](../scripts/maps/card.spq).

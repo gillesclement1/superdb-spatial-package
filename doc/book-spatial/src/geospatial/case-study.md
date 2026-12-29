@@ -99,4 +99,4 @@ edge of a zone would be *covered* but not *contained* ([Relations](relations.md)
 - A band of 100 m around the zones, as a polygon to draw or to measure: [geo_buffer](../super-sql/multi-step/geo_buffer.md).
 - The script that draws the map from the same extracts: `scripts/maps/flood-schools.sh`.
 
-Next: the [SuperSQL Extension](../super-sql/intro.md), or the [Function Reference](../super-sql/functions/intro.md).
+Next: the [SuperSQL Package](../super-sql/intro.md), or the [Function Reference](../super-sql/functions/intro.md).

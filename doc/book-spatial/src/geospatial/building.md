@@ -36,7 +36,7 @@ super -s -c "import spatial (
 A *buffer* is the set of places within a distance of a geometry: a disc around a point, a band along a river, a
 polygon grown (or, with a negative distance, shrunk) at its edge.  It answers "what lies within 100 m of the
 river?" as a polygon that can then be measured, drawn or overlaid.  The distance is in metres on the ground; the
-extension builds buffers with a multi-step operation,
+package builds buffers with a multi-step operation,
 [geo_buffer](../super-sql/multi-step/geo_buffer.md), a driver script that runs several queries in turn, and
 whose page shows bands of 10 to 500 m along the Rivière Saint-Charles.
 

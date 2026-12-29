@@ -5,13 +5,13 @@
   plan ;
 - le calcul *géodésique* suit la surface courbe de l'ellipsoïde (WGS 84, présenté à la page précédente).
 
-L'extension détermine le mode de calcul d'après les coordonnées elles-mêmes. Elle
-mesure la longitude et la latitude de façon géodésique, en mètres ; elle mesure dans le plan les coordonnées projetées,
+Le package détermine le mode de calcul d'après les coordonnées elles-mêmes. Il
+mesure la longitude et la latitude de façon géodésique, en mètres ; il mesure dans le plan les coordonnées projetées,
 comme les mètres de la conique conforme de Lambert du Québec. L'encadré [système de référence de
 coordonnées](coordinates.md#which-system-is-a-geometry-in) de la page précédente expose cette règle et sa limite.
 
 Les tests de position relèvent d'une autre logique : un point se trouve-t-il dans un polygone, deux polygones se
-rencontrent-ils ? Ces tests restent planaires, même en longitude et en latitude : l'extension trace chaque arête de
+rencontrent-ils ? Ces tests restent planaires, même en longitude et en latitude : le package trace chaque arête de
 polygone en ligne droite entre ses deux positions, comme sur la première carte de la page précédente.
 
 > [!NOTE]

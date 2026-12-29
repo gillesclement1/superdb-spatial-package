@@ -28,7 +28,7 @@ SuperDB reads Parquet directly.  When GDAL writes the geometry in the GeoArrow e
 - `digits` rounds the coordinates to that many decimals: 7 (about 1 cm) matches GDAL's GeoJSONSeq in EPSG:4326
   and the 1e-7 degree grid of the predicates; -1 keeps every digit.
 - `rewind` true orients the polygons as RFC 7946 (outer rings counter-clockwise, holes clockwise), as GeoJSONSeq
-  does.  GDAL does not orient GeoArrow polygons.  None of the operators of this extension needs it
+  does.  GDAL does not orient GeoArrow polygons.  None of the operators of this package needs it
   (`spatial.prepare_area` orients its edges itself, `spatial.validate` takes any winding, areas sum absolute values): it
   serves only to compare with a GeoJSONSeq export.
 

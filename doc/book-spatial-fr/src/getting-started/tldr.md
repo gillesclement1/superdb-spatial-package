@@ -1,6 +1,6 @@
 # En bref {#tldr}
 
-Les commandes suivantes, d'une ligne chacune, présentent l'essentiel des fonctionnalités de l'extension spatiale pour
+Les commandes suivantes, d'une ligne chacune, présentent l'essentiel des fonctionnalités du package spatial pour
 SuperDB. Exécutez-les dans le dossier des fichiers de la bibliothèque (voir [Installation](install.md)). Les coordonnées
 s'écrivent en degrés, la longitude d'abord, puis la latitude. L'option `-s` affiche les résultats en texte ; sans elle,
 `super` écrit son format binaire dès que la sortie n'est pas un terminal. Le [Glossaire](../glossary.md) définit les

@@ -1,6 +1,6 @@
 # Queries on Typed Geometries
 
-A geometry has two forms in the extension (`geo-types.spq`):
+A geometry has two forms in the package (`geo-types.spq`):
 
 - the GeoJSON form, a record whose kind is the string in its `type` field;
 - the typed form, a value of a named type per kind (`Point`,
@@ -121,7 +121,7 @@ directly.
 
 `fuse` gives the rows of a layer one type; a member present on some rows
 only (a `bbox`, an `id`, a foreign member) is `missing` on the others.  The
-extension reads a missing member as absent, in either form, never as an
+package reads a missing member as absent, in either form, never as an
 error or a value:
 
 ```mdtest-command dir=lib
@@ -174,7 +174,7 @@ super -f parquet -c "import spatial values {fid:1, geometry:{type:'Point',coordi
 ```
 
 A column written without its `type` field (by another tool, or an older
-version of the extension) is typed with its known kind by
+version of the library) is typed with its known kind by
 `spatial.typed_as(g, kind)`; a `null` bbox is taken as none:
 
 ```mdtest-command dir=lib

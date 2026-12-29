@@ -1,6 +1,6 @@
-# SuperSQL Extension
+# SuperSQL Package
 
-The extension is SuperSQL code: [functions](functions/intro.md) and
+The package is SuperSQL code: [functions](functions/intro.md) and
 [operators](operators/intro.md) declared with SuperSQL's
 [`fn`](https://superdb.org/super-sql/declarations/functions.html) and
 [`op`](https://superdb.org/super-sql/declarations/operators.html)
@@ -9,10 +9,10 @@ the language: a spatial query is a SuperSQL query that calls them.
 
 This part of the book follows the structure of the
 [SuperSQL reference](https://superdb.org/super-sql/intro.html), and
-documents only what the extension adds:
+documents only what the package adds:
 * [Queries](queries.md): how a query includes the library, and the two
   shapes of spatial queries, on files and on a database;
-* [Types](types.md): the types of the values the extension reads and
+* [Types](types.md): the types of the values the package reads and
   writes, geometries first;
 * [Operators](operators/intro.md): the `geo_*` operators, which turn
   streams of rows into streams of rows across whole layers;
@@ -28,7 +28,7 @@ prepared datasets, multi-step operations, driver scripts) are set out in the
 There are no aggregate functions yet: SuperSQL does not declare user
 aggregates.  Aggregating geometries (a union of polygons, the extent of a
 layer) is done today with SuperSQL's own aggregates over the values the
-extension computes, for instance `min` and `max` of the boxes given by
+package computes, for instance `min` and `max` of the boxes given by
 [spatial.bbox](functions/geo_geometry.md#geo_bbox).
 
 ## Naming

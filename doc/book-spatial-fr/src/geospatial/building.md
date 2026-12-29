@@ -38,7 +38,7 @@ super -s -c "import spatial (
 Une *zone tampon* rassemble tous les lieux situés à une distance donnée d'une géométrie : un disque autour d'un point,
 une bande de part et d'autre d'une rivière, un polygone agrandi (ou réduit, avec une distance négative). Elle répond
 à la question « qu'est-ce qui se trouve à moins de 100 m de la rivière ? » par un polygone, que l'on peut ensuite
-mesurer, dessiner ou superposer. La distance s'exprime en mètres au sol. L'extension construit les zones tampons par
+mesurer, dessiner ou superposer. La distance s'exprime en mètres au sol. Le package construit les zones tampons par
 une opération en plusieurs étapes, [geo_buffer](../super-sql/multi-step/geo_buffer.md) : un script de pilotage qui exécute
 plusieurs requêtes successives. Sa page présente des zones tampons de 10 à 500 m le long de la rivière Saint-Charles.
 

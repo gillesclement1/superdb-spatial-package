@@ -25,7 +25,7 @@ spatial.geometric_median(g MultiPoint, weights [float64], tolerance float64, max
 ```
 
 PostGIS : `ST_GeometricMedian(geom, tolerance, max_iter, fail_if_not_converged)`. PostGIS lit les poids dans les
-valeurs M ; l'extension les lit dans un tableau distinct, car le GeoJSON ne prévoit pas de valeur M. R :
+valeurs M ; le package les lit dans un tableau distinct, car le GeoJSON ne prévoit pas de valeur M. R :
 `Gmedian::Weiszfeld` (même algorithme).
 
 Renvoie le point qui minimise la somme (pondérée) des distances aux points. Contrairement à la moyenne, la médiane est
@@ -35,7 +35,7 @@ correction de Vardi et Zhang lorsque le point courant coïncide avec l'un des po
 pondérée des distances diminue de moins de `tolerance`, ou après `max_iter` itérations. Une tolérance null prend la
 valeur par défaut de PostGIS : 1e-6 × le plus petit côté du rectangle englobant (au moins 1e-8). Si l'algorithme n'a pas
 convergé après `max_iter` itérations, `fail` à vrai produit une erreur, et `fail` à faux renvoie le dernier point.
-**Limite actuelle :** dans l'extension, `max_iter` vaut au plus 1 000, car chaque itération est un appel récursif
+**Limite actuelle :** dans le package, `max_iter` vaut au plus 1 000, car chaque itération est un appel récursif
 (PostGIS fixe la valeur par défaut à 10 000). La fonction écarte les points de poids 0 ; un poids négatif produit une
 erreur. Un Point est renvoyé tel quel, et un MultiPoint vide produit un Point vide. La fonction ne traite que la 2D,
 alors que PostGIS traite aussi la 3D.

@@ -29,7 +29,7 @@ Bibliothèque : `geo-types.spq`. Équivalents PostGIS : aucun pour les formes,
 Une géométrie peut prendre deux formes (voir [Requêtes sur les géométries typées](../typed-geometries.md)). Sous la
 forme GeoJSON, c'est un enregistrement dont le genre est la chaîne de son champ `type`. Sous la forme typée, c'est une
 valeur d'un type nommé d'après son genre (`Point` … `GeometryCollection`) : son genre est le nom de ce type, et ses
-coordonnées sont des `float64`. Chaque fonction de l'extension accepte l'une ou l'autre forme. `spatial.typed` et
+coordonnées sont des `float64`. Chaque fonction du package accepte l'une ou l'autre forme. `spatial.typed` et
 `spatial.untyped` convertissent une géométrie d'une forme à l'autre, et `spatial.foreign` lit les membres étrangers d'une
 géométrie, c'est-à-dire ceux que la norme GeoJSON ne définit pas (`crs`, …). La page [Requêtes sur les géométries
 typées](../typed-geometries.md) présente ces trois fonctions ; la présente page décrit les autres.

@@ -44,7 +44,7 @@ plus courte représentation décimale qui redonne le même `float64` à la relec
 troisième coordonnée, là où PostGIS écrit `POINT Z (…)`.
 
 Différence avec PostGIS : PostGIS écrit au plus 15 chiffres significatifs ; les deux textes sont identiques pour des
-coordonnées à 7 décimales. Relu par un autre analyseur WKT, le texte produit par l'extension restitue exactement les
+coordonnées à 7 décimales. Relu par un autre analyseur WKT, le texte produit par le package restitue exactement les
 géométries d'origine.
 
 Exemple :

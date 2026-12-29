@@ -23,16 +23,16 @@ GeoJSONSeq ([RFC 8142](https://www.rfc-editor.org/rfc/rfc8142)) est une suite d'
 {"type":"Feature","properties":{"name":"B","n":2},"geometry":{"type":"LineString","coordinates":[[-71.3,46.8],[-71.2,46.9]]}}
 ```
 
-Ce format est recommandé parce qu'il correspond déjà à la représentation native de l'extension :
+Ce format est recommandé parce qu'il correspond déjà à la représentation native du package :
 - **Aucun analyseur syntaxique en SuperSQL.** Le lecteur JSON de SuperDB lit chaque ligne, et la géométrie qu'il produit
-  est une valeur GeoJSON que toutes les fonctions de l'extension acceptent telle quelle (voir [Types](../types.md)). Les
+  est une valeur GeoJSON que toutes les fonctions du package acceptent telle quelle (voir [Types](../types.md)). Les
   formats textuels présentés plus bas exigent au contraire des fonctions d'analyse syntaxique écrites en SuperSQL,
   appliquées ligne par ligne.
 - **Un flux.** Comme chaque ligne contient une entité, un fichier peut être découpé, concaténé et filtré avec les
   outils de traitement ligne à ligne, et lu en une seule passe, sans attendre un crochet fermant (contrairement à une
   `FeatureCollection`).
 - **Un système de référence de coordonnées fixe.** Le RFC 7946 n'admet que la longitude et la latitude WGS 84, ce
-  qui correspond précisément à ce qu'attend l'extension.
+  qui correspond précisément à ce qu'attend le package.
 - **GDAL le lit et l'écrit.** Tout format reconnu par GDAL est donc accessible au moyen d'une seule commande
   `ogr2ogr`.
 

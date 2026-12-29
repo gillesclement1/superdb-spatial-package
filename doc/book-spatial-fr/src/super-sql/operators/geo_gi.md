@@ -53,8 +53,8 @@ comptes ou des montants positifs, car G représente une part de leur total.
 
 L'opérateur calcule les moyennes, les variances et `lag - EG` à partir des écarts des valeurs à la plus petite
 d'entre elles, et non à partir de Σx² - n x̄². Des valeurs comme 1e9 + 3, 1e9 + 1, … conservent ainsi toute leur
-précision. Sur ces valeurs, localG de spdep donne NaN et Inf pour certaines unités, mais retrouve la cote z de
-l'extension une fois 1e9 soustrait.
+précision. Sur ces valeurs, localG de spdep donne NaN et Inf pour certaines unités, mais retrouve la cote z du
+package une fois 1e9 soustrait.
 
 **Unités sans valeur.** Écartez-les avant de standardiser les pondérations. `moran.test(…, na.action = na.omit)` et
 les autres fonctions de spdep standardisent de nouveau les lignes sur les unités conservées, alors que cette

@@ -21,14 +21,14 @@ GeoJSONSeq ([RFC 8142](https://www.rfc-editor.org/rfc/rfc8142)) is a sequence of
 {"type":"Feature","properties":{"name":"B","n":2},"geometry":{"type":"LineString","coordinates":[[-71.3,46.8],[-71.2,46.9]]}}
 ```
 
-It is the recommended exchange format because it is already the extension's own form:
+It is the recommended exchange format because it is already the package's own form:
 - **No parser in SuperSQL.**  Each line is read by SuperDB's JSON reader, and its geometry is a GeoJSON value that
-  every function of the extension takes as it is (see [Types](../types.md)).  The text formats below are parsed by
+  every function of the package takes as it is (see [Types](../types.md)).  The text formats below are parsed by
   functions written in SuperSQL, row by row.
 - **A stream.**  One feature per line: a file can be cut, concatenated, filtered with line tools and read in one
   pass, without a closing bracket to wait for (unlike a `FeatureCollection`).
 - **The coordinate system is fixed.**  RFC 7946 allows only WGS 84 longitude and latitude, which is what the
-  extension expects.
+  package expects.
 - **GDAL reads and writes it**, so every format GDAL knows is one `ogr2ogr` command away.
 
 Read a GeoJSONSeq file, keep its properties as fields, and store the layer in BSUP:

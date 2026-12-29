@@ -5,7 +5,7 @@ SuperDB is built on the [algebraic data model](https://superdb.org/adm.html)
 type) and a JSON value (a sum type) are both special cases
 ([Enter Algebraic Data](https://superdb.org/adm.html#enter-algebraic-data)).
 This chapter shows what the ADM means for spatial data, following the three
-principles of the extension: geometry as data, spatial processing as
+principles of the package: geometry as data, spatial processing as
 queries, and spatial indexes as tables.  It ends with a comparison with the
 way most spatial databases are built.  Each section points to the matching
 part of the SuperDB book; if the ADM is new to you, read
@@ -17,7 +17,7 @@ A point in Québec City, written in GeoJSON:
 ```
 {"type":"Point","coordinates":[-71.2,46.8]}
 ```
-The extension adds no geometry type to the engine.  A geometry, as it comes
+The package adds no geometry type to the engine.  A geometry, as it comes
 from a file, is a
 [GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946) geometry, read as
 an ordinary SuperDB [record](https://superdb.org/super-sql/types/record.html),
@@ -155,7 +155,7 @@ requires: there is no SRID (`spatial.transform` converts to and from projected
 systems; see [Which System Is a Geometry In?](geospatial/coordinates.md#which-system-is-a-geometry-in)).  They are ordinary database
 [float64 numbers](https://superdb.org/super-sql/types/numbers.html).  For
 every test of position (which side of an edge a point lies on, whether two
-edges cross), the extension rounds them to a grid of 1e-7 degree (1.1 cm
+edges cross), the package rounds them to a grid of 1e-7 degree (1.1 cm
 north–south, less east–west away from the equator: 0.76 cm at 46.8° N)
 and computes with `int64` integers.  The tests are then exact on the
 rounded coordinates: a point on a boundary is on the boundary, where
@@ -223,7 +223,7 @@ predicate in `on` is a nested loop, fine for small inputs; see
 
 ## Spatial Indexes as Tables
 
-The work the extension derives from geometries is made of values too.
+The work the package derives from geometries is made of values too.
 The tables that play the part of a spatial index (edges, bands, boxes,
 see [spatial.prepare](super-sql/operators/geo_prepare.md)) are ordinary database
 [tables](https://superdb.org/database/intro.html) of records with integer
@@ -244,7 +244,7 @@ GeoJSON carries the kind in a `type` field, as a string: the same
 convention as the `"type"` field of the ADM chapter's shapes, and one of
 the conventions an application uses to write a sum type's tag into JSON
 ([The Algebraic Boomerang](https://superdb.org/adm.html#the-algebraic-boomerang)).
-The extension reads that field on GeoJSON input, as GeoJSON readers do.
+The package reads that field on GeoJSON input, as GeoJSON readers do.
 
 The ADM has a better place for that information: the type itself.  A
 [named type](https://superdb.org/super-sql/types/named.html) per kind of
@@ -309,7 +309,7 @@ chapter's terms, the Rust `enum` of geometries, with one variant per kind
 ([Unions](https://superdb.org/super-sql/types/union.html),
 [union dispatch](https://superdb.org/super-sql/types/union.html#union-dispatch),
 [sum_type](https://superdb.org/super-sql/functions/types/sum_type.html)).
-Since version 2.0 the extension uses named types, declared in
+Since version 2.0 the library uses named types, declared in
 `geo-types.spq`, without a `type` field; it still reads the `type` tag of
 GeoJSON input, once, to type it (see
 [Queries on Typed Geometries](super-sql/typed-geometries.md) and
@@ -386,6 +386,6 @@ Each of these has an answer in the ADM, given in the sections above:
 * [Declarations](https://superdb.org/super-sql/declarations/intro.html):
   [functions](https://superdb.org/super-sql/declarations/functions.html) and
   [operators](https://superdb.org/super-sql/declarations/operators.html),
-  which is all the extension is made of
+  which is all the package is made of
 * [Operators](https://superdb.org/super-sql/operators/intro.html) and
   [Functions](https://superdb.org/super-sql/functions/intro.html) of SuperSQL

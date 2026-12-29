@@ -1,6 +1,6 @@
 # Interroger {#query}
 
-La seconde moitié de l'extension interroge des données déjà chargées : quel polygone contient chaque point, quelles
+La seconde moitié du package interroge des données déjà chargées : quel polygone contient chaque point, quelles
 géométries se rencontrent, à quelle distance elles se trouvent, quelle est leur taille. Les fonctions traitent une
 valeur à la fois. Les opérateurs qui mettent des couches entières en relation lisent les jeux de données préparés
 décrits dans [Préparer les couches](../preparer/index-spatial.md) : une couche se prépare une seule fois, puis

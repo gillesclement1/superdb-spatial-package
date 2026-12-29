@@ -45,7 +45,7 @@ PostGIS : `ST_Azimuth(geog, geog)`.
 La direction de la géodésique qui va de `a` vers `b`, mesurée au point `a`, en radians, dans le sens horaire à partir
 du nord, dans [0, 2π) ; null quand `a` et `b` sont le même point.
 
-Différence avec PostGIS : sur le type `geometry`, PostGIS renvoie l'angle planaire ; l'extension renvoie l'azimut
+Différence avec PostGIS : sur le type `geometry`, PostGIS renvoie l'angle planaire ; le package renvoie l'azimut
 géodésique, comme sur le type `geography`.
 
 Exemple (en degrés) :

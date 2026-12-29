@@ -73,7 +73,7 @@ is an error.
 **The same numbers as spatstat.**  `validation/geostat/validate3.sh` compares every number on three marked patterns
 of spatstat moved to Quebec Lambert (amacrine, 294 points; the black and red oaks of Lansing Woods, 481; ants' nests,
 97, in a polygon): p, rr and their norms at the points for 7 bandwidths, at 160 targets, and bw.relrisk's 32
-scores by both methods: within a relative 6e-11.  The gaps come from the projection (the extension and PROJ differ
+scores by both methods: within a relative 6e-11.  The gaps come from the projection (the package and PROJ differ
 by a few nanometres, and the kernel's exponent d² / 2 sigma² magnifies them at small sigma): with the same
 coordinates, 6e-14.
 

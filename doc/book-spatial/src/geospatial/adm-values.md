@@ -39,7 +39,7 @@ What follows for a SuperDB developer:
   [File Formats](../super-sql/preparer/formats.md));
 - the type checker knows the kinds of a typed column, the union of those it holds, and refuses a field that only
   some kinds have; `spatial.kindof`, `spatial.coords` and `spatial.parts` read any kind in either form;
-- every function of the extension takes either form, and gives a geometry it computes from its argument in the
+- every function of the package takes either form, and gives a geometry it computes from its argument in the
   form of that argument; `spatial.untyped` writes GeoJSON back for output;
 - a typed polygon takes about half the memory of its GeoJSON form, its coordinates `float64` throughout.
 

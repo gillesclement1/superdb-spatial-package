@@ -216,7 +216,7 @@ spatial.setsrid(g geometry, srid int) -> geometry
 
 PostGIS : `ST_SetSRID(geom, srid)`.
 
-Renvoie `g` inchangée, puisque les géométries de l'extension ne portent pas de SRID.
+Renvoie `g` inchangée, puisque les géométries du package ne portent pas de SRID.
 
 Différence avec PostGIS : la fonction ignore le SRID. `spatial.setsrid` ne déclare aucun système et ne convertit pas les
 coordonnées : `spatial.setsrid(g, 32198)` ne projette pas `g`, et une géométrie exprimée dans la conique conforme de Lambert

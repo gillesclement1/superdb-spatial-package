@@ -61,7 +61,7 @@ CrimeStat. ArcGIS divise par n et n'applique pas de facteur √2 : pour compare
 2) / n)` et divisez sigma par √2. Un groupe de moins de 3 points, ou dont la somme des poids vaut 2 ou moins, produit
 une erreur pour tout le groupe. Un poids absent, null, négatif ou non numérique, ou une coordonnée null, NaN ou non
 numérique (une longitude en texte, par exemple), produit une erreur pour la ligne. Lorsque `Σx'y'` vaut 0 et que `Σx'² <
-Σy'²`, tan θ vaut 0 / 0 : aspace échoue alors, tandis que l'extension fixe θ à 90.
+Σy'²`, tan θ vaut 0 / 0 : aspace échoue alors, tandis que le package fixe θ à 90.
 
 ## Exemples {#examples}
 

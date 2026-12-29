@@ -20,7 +20,7 @@ sortie:          {cid, n, pred}                                    (une ligne pa
 Bibliothèque : `geo-interp.spq` (avec `geo-types.spq`, `geo.spq`, `geo-rel.spq`, `geo-knn.spq`, `st.spq`, `st-extra.spq`, `geo-stats.spq`,
 `geo-points.spq` et `geo-pattern.spq`). Équivalent R : `gstat::idw(v ~ 1, points, targets, idp = p, nmax,
 maxdist)`. PostGIS n'interpole que vers une image matricielle (`ST_InterpolateRaster`, avec `invdist` de GDAL).
-L'extension, elle, accepte des cibles quelconques : centroïdes de municipalités, hexagones, adresses.
+Le package, lui, accepte des cibles quelconques : centroïdes de municipalités, hexagones, adresses.
 
 ## En un coup d'œil {#at-a-glance}
 

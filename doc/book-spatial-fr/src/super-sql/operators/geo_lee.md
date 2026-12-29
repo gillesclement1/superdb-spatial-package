@@ -39,7 +39,7 @@ L = n / Σ_i (Σ_j w_ij)² × Σ_i (Σ_j w_ij zx_j)(Σ_j w_ij zy_j) / sqrt(Σ zx
 où `zx` et `zy` désignent les valeurs centrées (moins leur moyenne). L est élevé quand x et y sont élevés dans les mêmes
 voisinages. Avec x = y, il mesure l'autocorrélation d'une seule valeur. `EL` et `VL` sont l'espérance et la variance
 sous randomisation, dérivées des fonctions `EGamma` et `VarGamma` de spdep. Pour les obtenir, spdep construit la matrice
-complète W'W de n × n ; l'extension calcule les mêmes quantités sous forme fermée, à partir des paires. On a
+complète W'W de n × n ; le package calcule les mêmes quantités sous forme fermée, à partir des paires. On a
 `z = (L - EL) / sqrt(VL)` ; `p_greater` est la valeur p unilatérale (le choix par défaut de spdep), et `p`, la valeur p
 bilatérale.
 

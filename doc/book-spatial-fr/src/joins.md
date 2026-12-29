@@ -27,11 +27,11 @@ SQL, et [Join Is Record Composition](https://superdb.org/adm.html#join-is-record
 > Il transforme donc la jointure en une recherche, pour chaque point, dans l'index GiST (un R-tree des rectangles
 > englobants des régions), suivie d'un test exact dans GEOS sur chaque candidat. La requête dit *quoi* ; l'index
 > et le planificateur décident *comment*. SuperDB ne dispose pas d'un planificateur capable de traiter ce
-> type de condition : l'extension exprime donc chaque étape explicitement dans la requête.
+> type de condition : le package exprime donc chaque étape explicitement dans la requête.
 
 ## Un prédicat dans la condition de jointure {#a-predicate-in-the-join-condition}
 
-L'extension spatiale pour SuperDB fournit le prédicat sous forme de fonction scalaire,
+Le package spatial pour SuperDB fournit le prédicat sous forme de fonction scalaire,
 [spatial.contains](super-sql/functions/st_predicates.md), et SuperDB l'accepte dans une condition de jointure. Les
 exemples emploient deux carrés adjacents et quatre points : un dans West (ouest), un sur le côté commun, un hors
 des deux carrés, un dans East (est).
@@ -171,7 +171,7 @@ un second `where`, ne soumet au second que les lignes retenues par le premier.
 
 SuperDB est particulièrement efficace pour les jointures sur des *clés égales*, qu'il exécute par hachage sur des
 colonnes d'entiers.
-L'extension transforme donc l'index spatial en tables, et le prédicat en jointures sur des clés :
+Le package transforme donc l'index spatial en tables, et le prédicat en jointures sur des clés :
 1. **préparer** les polygones, une seule fois, avec [spatial.prepare_locate](super-sql/operators/geo_locate.md) : leurs
    rectangles englobants reçoivent des clés dans une grille à plusieurs niveaux (table `geo_boxes`), et leurs arêtes
    sont découpées en bandes horizontales (table `geo_bands`). Ces jeux de données préparés jouent le rôle d'un index
@@ -234,7 +234,7 @@ polygones.
 > JOIN regions AS m ON ST_Within(z.geom, m.geom);
 > ```
 
-L'extension n'a pas de prédicat scalaire pour deux polygones (`spatial.within`, appliquée à deux polygones, renvoie
+Le package n'a pas de prédicat scalaire pour deux polygones (`spatial.within`, appliquée à deux polygones, renvoie
 une erreur qui oriente vers les opérateurs), car le test d'une paire de polygones peut exiger le
 parcours de toutes les arêtes des deux. Les étapes sont les mêmes que pour les points :
 1. **préparer** les deux couches avec [spatial.prepare](super-sql/operators/geo_prepare.md) ;
@@ -289,7 +289,7 @@ prédicats (`ST_Touches`, `ST_Overlaps`, la matrice complète de `ST_Relate`), r
 
 ## Côte à côte {#side-by-side}
 
-| | PostGIS | Extension |
+| | PostGIS | Package |
 |---|---|---|
 | Index | `CREATE INDEX … USING GIST`, tenu à jour | opérateurs de préparation : tables ordinaires, à reconstruire après une modification |
 | Candidats | recherche dans le R-tree, choisie par le planificateur | jointure sur des clés de grille ou sur des rectangles englobants, écrite dans la requête |

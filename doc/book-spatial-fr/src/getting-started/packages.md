@@ -4,7 +4,7 @@
 > **Prototype 3.0**, pour SuperDB avec les packages ([superdb/super#7807](https://github.com/superdb/super/pull/7807),
 > pas encore fusionnée). Voir [Installation](install.md).
 
-En 3.0, l'extension forme deux packages SuperSQL :
+En 3.0, la bibliothèque forme deux packages SuperSQL :
 
 | Package | Dossier | Import | Membres |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # Query
 
-The second half of the extension answers questions about data already there:
+The second half of the package answers questions about data already there:
 where each point is, which shapes meet, how far, how large.  The functions
 answer for one value at a time; the operators that relate whole layers read
 the prepared datasets of [Preparing Layers](../preparer/index-spatial.md):

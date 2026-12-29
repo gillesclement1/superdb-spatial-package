@@ -1,6 +1,6 @@
 # Getting Started
 
-The spatial extension is a library of SuperSQL source files, packaged as
+The spatial package is a library of SuperSQL source files, packaged as
 `spatial` (and `postgis`, for the PostGIS names).  There is nothing to build:
 with a SuperDB `super` command that knows packages, `super get` installs
 them, and a query imports `spatial` and calls its functions and operators.
@@ -12,7 +12,7 @@ Otherwise,
 * [find out where you are](where-are-you.md), the "Hello World" of
   geometry: which areas hold a point, and how far the others are.
 
-The extension does not change how `super` works: everything in the
+The package does not change how `super` works: everything in the
 [SuperDB documentation](https://superdb.org/getting-started/intro.html)
 applies.  Scalar functions, and operators that handle one row at a time,
 run anywhere, on files or standard input.  Operators that relate two

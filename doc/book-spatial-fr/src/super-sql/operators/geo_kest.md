@@ -60,7 +60,7 @@ calcule quatre estimations :
 | `trans` | chaque paire pondérée par `A / ((a - |dx|)(b - |dy|))`, l'inverse de la part du rectangle a × b où la paire pourrait être translatée, plafonnée à 100 ; rectangle seulement | `"translate"` |
 | `iso` | chaque paire pondérée par 2π divisé par l'angle du cercle centré en i et passant par j qui se trouve dans le rectangle, plafonnée à 100 ; rectangle seulement | `"isotropic"` (Ripley) |
 
-`trans` et `iso` sont null pour une fenêtre polygonale : spatstat les calcule aussi dans ce cas, mais l'extension ne
+`trans` et `iso` sont null pour une fenêtre polygonale : spatstat les calcule aussi dans ce cas, mais le package ne
 le fait pas encore. Elles sont aussi null, comme dans spatstat, pour r égal ou supérieur à la moitié de la diagonale du
 rectangle. Chaque colonne `l_*` donne le `sqrt(K / π)` de la colonne K correspondante. La correction `border` convient
 à toute fenêtre ; spatstat la choisit par défaut quand les points sont nombreux.
@@ -70,7 +70,7 @@ polygone troué et sur un petit rectangle où r dépasse la moitié de la diagon
 relative. spatstat dispose lui-même de deux implémentations. Pour un rectangle avec des r également espacés, ou pour les
 seules corrections none et border, il appelle son code C (`Krect.engine`, `Kborder.engine`). Pour un polygone avec
 translate ou isotropic, il recourt à une implémentation en R qui regroupe les distances par classes. Les deux
-implémentations divergent sur deux points, et l'extension suit le code C. D'abord, des points superposés sont comptés à
+implémentations divergent sur deux points, et le package suit le code C. D'abord, des points superposés sont comptés à
 r = 0 (l'implémentation R donne 0). Ensuite, la correction `border` emploie la distance exacte au bord, alors que
 l'implémentation R emploie sa classe, ce qui donne ici jusqu'à 2 % d'écart.
 

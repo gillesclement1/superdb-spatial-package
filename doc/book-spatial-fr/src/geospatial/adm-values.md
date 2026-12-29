@@ -43,7 +43,7 @@ Pour un développeur SuperDB, il en découle les conséquences suivantes :
 - Le vérificateur de types connaît les genres présents dans une colonne typée, c'est-à-dire l'union de ceux qu'elle
   contient, et refuse un champ que seuls certains de ces genres possèdent. `spatial.kindof`, `spatial.coords` et `spatial.parts`
   lisent tous les genres, sous l'une ou l'autre forme.
-- Chaque fonction de l'extension accepte l'une ou l'autre forme. Quand elle calcule une géométrie à partir de son
+- Chaque fonction du package accepte l'une ou l'autre forme. Quand elle calcule une géométrie à partir de son
   argument, elle la renvoie sous la même forme que cet argument ; `spatial.untyped` réécrit le résultat en GeoJSON pour la
   sortie.
 - Un polygone typé occupe environ la moitié de la mémoire de sa forme GeoJSON, car ses coordonnées sont uniformément
@@ -52,8 +52,8 @@ Pour un développeur SuperDB, il en découle les conséquences suivantes :
 ## Ce qui rend un polygone valide {#what-makes-a-polygon-valid}
 
 Les mesures et les tests supposent un polygone *valide* : chaque anneau est fermé, aucune arête n'en croise une autre,
-et les trous se trouvent à l'intérieur de l'anneau extérieur, séparés les uns des autres. L'extension ne refuse pas un
-polygone qui enfreint ces règles : elle produit alors un résultat numérique erroné. Ainsi, un anneau en forme de nœud
+et les trous se trouvent à l'intérieur de l'anneau extérieur, séparés les uns des autres. Le package ne refuse pas un
+polygone qui enfreint ces règles : il produit alors un résultat numérique erroné. Ainsi, un anneau en forme de nœud
 papillon, dont deux
 arêtes se croisent au milieu, a une superficie nulle :
 
@@ -73,7 +73,7 @@ sens opposés, et leurs superficies s'annulent.
 > **Hypothèse clé : la validité des géométries.** Les mesures et les tests ne vérifient pas la validité. Un anneau
 > qui se recoupe, ou qui n'est pas fermé, ne déclenche aucune erreur et peut produire une superficie, une longueur ou
 > une réponse erronée. Les constructeurs `spatial.polygon` et `spatial.makepolygon` ainsi que les lecteurs de WKT et de WKB
-> (`spatial.geomfromtext`, `spatial.geomfromwkb`) refusent un anneau non fermé, comme PostGIS. L'extension accepte en revanche le
+> (`spatial.geomfromtext`, `spatial.geomfromwkb`) refusent un anneau non fermé, comme PostGIS. Le package accepte en revanche le
 > GeoJSON sans vérification, comme le fait `ST_GeomFromGeoJSON` dans PostGIS. Vérifiez donc chaque couche une fois, lors de
 > son chargement, avec [spatial.validate](../super-sql/operators/geo_validate.md), qui indique la règle enfreinte par chaque
 > polygone ; [geo_makevalid](../super-sql/multi-step/geo_makevalid.md) répare ces polygones.

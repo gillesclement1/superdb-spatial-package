@@ -52,5 +52,5 @@ the units, the validity of a polygon, which pairs of shapes a test takes) are se
 **Key assumption**, so that they can be found again.
 
 The words of the field are in the [Glossary](../glossary.md), with their PostGIS and ISO equivalents.  The maps
-are drawn by SuperDB with the extension, from the extracts of `data/`; each map's script is under
+are drawn by SuperDB with the package, from the extracts of `data/`; each map's script is under
 [`scripts/maps/`](../scripts/maps/card.spq).

@@ -2,7 +2,7 @@
 
 Certains opérateurs de la partie [Interroger](../interroger/intro.md) mettent des couches en relation : ils déterminent
 quel polygone contient chaque point, ou quels polygones s'intersectent. Ils lisent des tables préparées une seule fois
-par couche. Ces tables constituent l'index spatial de l'extension ; elles sont conservées dans une base de données
+par couche. Ces tables constituent l'index spatial du package ; elles sont conservées dans une base de données
 SuperDB et remplissent le rôle d'un index GiST.
 
 | Entrée | Genre | Rôle |

@@ -160,7 +160,7 @@ super -s -c "import spatial values {lon, lat, v:z} | spatial.variogram 32198, 20
 ```
 
 gstat, from the best of six starting values: spherical, psill 314.0254, range 6,468 m, sse 0.0173587 (the same
-minimum, to its tolerance); Gaussian, psill 335.6951, range 3,180 m, sse 0.0080980, which the extension improves
+minimum, to its tolerance); Gaussian, psill 335.6951, range 3,180 m, sse 0.0080980, which the package improves
 to 0.0071014.  Both put the nugget at 0: the stations close to each other measure nearly the same value.
 
 ## Common uses

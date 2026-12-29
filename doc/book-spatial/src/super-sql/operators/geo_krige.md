@@ -72,7 +72,7 @@ twin at distance 0 gives its value); `p`, `nmax` and `maxdist` as spatial.idw's.
 **The same numbers as gstat.**  `validation/geostat/validate3.sh` compares the predictions and variances of
 krige and krige.cv on two layers, 400 points in Quebec Lambert and the 155 soil samples of sp's meuse (log of the
 zinc, in UTM 31N), with three models, global and local by `nmax` and `maxdist`: every number within a relative
-4e-11 (2e-13 on the first layer; on meuse, the difference comes from the projection, the extension's UTM being
+4e-11 (2e-13 on the first layer; on meuse, the difference comes from the projection, the package's UTM being
 within 0.12 mm of PROJ's: with the same coordinates, 5e-15).  The residuals and zscores, small differences of two
 values, are compared relative to the observed value: within 6e-10.
 

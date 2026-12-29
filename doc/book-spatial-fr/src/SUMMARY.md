@@ -22,7 +22,7 @@
     - [Installation](getting-started/install.md)
     - [Les deux packages](getting-started/packages.md)
     - [Où êtes-vous ?](getting-started/where-are-you.md)
-- [Extension SuperSQL](super-sql/intro.md)
+- [Package SuperSQL](super-sql/intro.md)
     - [Requêtes](super-sql/queries.md)
     - [Types](super-sql/types.md)
         - [Requêtes sur les géométries typées](super-sql/typed-geometries.md)

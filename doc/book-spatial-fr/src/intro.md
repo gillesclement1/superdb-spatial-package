@@ -2,8 +2,8 @@
 
 *Concepts, traitement et analyse des données géospatiales avec SuperSQL*
 
-L'extension spatiale pour SuperDB étend [SuperSQL](https://superdb.org/super-sql/intro.html) au traitement et à
-l'analyse des données géospatiales. Elle permet de manipuler les lieux, les formes, les distances et les relations
+Le package spatial pour SuperDB étend [SuperSQL](https://superdb.org/super-sql/intro.html) au traitement et à
+l'analyse des données géospatiales. Il permet de manipuler les lieux, les formes, les distances et les relations
 spatiales au moyen du même modèle de données et du même langage de requête que ceux qui servent à vos autres données.
 Vous pouvez, par exemple :
 * déterminer la municipalité dans laquelle se trouve une adresse géocodée ;
@@ -15,7 +15,7 @@ Ce livre présente les concepts géospatiaux nécessaires à la compréhension d
 réaliser en SuperSQL. Aucune connaissance préalable des systèmes d'information géographique (SIG) ni de PostGIS n'est
 requise.
 
-L'ouvrage porte exclusivement sur l'extension spatiale. Pour SuperDB, la commande `super`, SuperSQL et les formats de
+L'ouvrage porte exclusivement sur le package spatial. Pour SuperDB, la commande `super`, SuperSQL et les formats de
 données, consultez la [documentation officielle de SuperDB](https://superdb.org/).
 
 ## Comment lire ce livre {#how-to-read-this-book}
@@ -26,7 +26,7 @@ question à la page qui y répond.
 
 | Parcours | Pour | À lire, dans l'ordre |
 |---|---|---|
-| **Une première requête** | essayer l'extension en une dizaine de minutes | [Installation](getting-started/install.md), [Où êtes-vous ?](getting-started/where-are-you.md), [En bref](getting-started/tldr.md) |
+| **Une première requête** | essayer le package en une dizaine de minutes | [Installation](getting-started/install.md), [Où êtes-vous ?](getting-started/where-are-you.md), [En bref](getting-started/tldr.md) |
 | **Notions spatiales** | les développeurs qui abordent les données spatiales | [Les données géospatiales pour les développeurs SuperDB](geospatial/intro.md) et ses dix pages, des coordonnées jusqu'à l'[étude de cas](geospatial/case-study.md), puis [Les données spatiales dans le modèle de données algébrique](adm.md) |
 | **Traitement des données spatiales** | lire, vérifier, joindre et construire des couches | [Requêtes](super-sql/queries.md) (sur des fichiers ou sur une base de données), [Préparer et construire](super-sql/preparer/intro.md) et ses [opérations en plusieurs étapes](super-sql/multi-step/intro.md), [Joindre sur un prédicat spatial](joins.md), puis [Interroger](super-sql/interroger/intro.md) |
 | **Analyse spatiale** | les lecteurs qui connaissent déjà les méthodes statistiques | [Statistique spatiale](super-sql/statistiques/intro.md), [Pondérations spatiales](super-sql/statistiques/weights.md), puis la famille de méthodes qui correspond à la question posée ; chaque page indique son équivalent en R |
@@ -45,8 +45,8 @@ données valide la forme au moment de l'écriture, la traite au moyen de code na
 maintient, à côté de la table, une structure arborescente de rectangles englobants qui permet à une requête portant
 sur une région de ne lire que les lignes pertinentes.
 
-L'extension spatiale pour SuperDB n'ajoute au moteur ni type de données spécialisé, ni fonction native, ni mécanisme
-d'indexation particulier. Elle repose sur trois principes, qui structurent l'ensemble du livre :
+Le package spatial pour SuperDB n'ajoute au moteur ni type de données spécialisé, ni fonction native, ni mécanisme
+d'indexation particulier. Il repose sur trois principes, qui structurent l'ensemble du livre :
 * **La géométrie est une donnée.** Une géométrie est une valeur SuperDB ordinaire : un enregistrement GeoJSON, ou les
   mêmes coordonnées dans une valeur d'un type nommé (`Polygon`, `Point`…) que la bibliothèque déclare en SuperSQL. Son
   type se déclare, se vérifie et s'interroge comme celui de toute autre valeur : les concepts géospatiaux s'expriment
@@ -77,7 +77,7 @@ opérateurs conçus pour les couches entières (voir
 
 ## Fonctionnement {#how-it-works}
 
-L'extension est une bibliothèque de
+Le package est une bibliothèque de
 [fonctions](https://superdb.org/super-sql/declarations/functions.html) et
 d'[opérateurs](https://superdb.org/super-sql/declarations/operators.html) SuperSQL, écrite entièrement en SuperSQL ;
 une requête la charge avec `import spatial` (version 3.0, un prototype ; la 2.x inclut ses fichiers avec
@@ -111,7 +111,7 @@ Pour une première mise en pratique, voir les [Premiers pas](getting-started/int
 PostGIS, fonction par fonction, figure dans [Différences avec PostGIS](postgis.md).
 
 >[!NOTE]
-> **Limites actuelles.** L'extension est un prototype fonctionnel. Elle ne fait pas partie de SuperDB, et ses noms
+> **Limites actuelles.** Le package est un prototype fonctionnel. Il ne fait pas partie de SuperDB, et ses noms
 > comme ses signatures peuvent encore évoluer.
 
 ## Orientations futures {#future-directions}

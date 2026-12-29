@@ -76,7 +76,7 @@ latitude (see [Understanding Distances, Areas and Units](units.md)).
 
 ## Precision of the Computations
 
-The exact tests of the extension work on integers, the coordinates rounded to a grid of 1e-7 degree, about 1 cm.
+The exact tests of the package work on integers, the coordinates rounded to a grid of 1e-7 degree, about 1 cm.
 Two positions closer than that are the same position; a point within a centimetre of a boundary is on it.  That is
 far below the accuracy of most open data, whose boundaries are often drawn to the metre or coarser.  The grid is in
 degrees: the operators that prepare a layer (`spatial.prepare` and its kin) refuse a polygon or a line in projected

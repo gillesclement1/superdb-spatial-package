@@ -1,6 +1,6 @@
 # Types
 
-Everything the extension reads and writes is an ordinary SuperDB value,
+Everything the package reads and writes is an ordinary SuperDB value,
 whose type SuperDB infers and checks (see
 [Spatial Data in the Algebraic Data Model](../adm.md)); its only declared
 types are the named types of the geometries (see [Named Types](#named-types)).  This page gives the
@@ -66,7 +66,7 @@ supported by a few functions only; its members must be simple geometries
 | every other function and operator (predicates, `spatial.distance`, `spatial.centroid`, `spatial.transform`, …) | an error: split the collection into its members first |
 
 Since some kinds share a record type (MultiPoint and LineString,
-MultiLineString and Polygon), the extension tells them apart by the
+MultiLineString and Polygon), the package tells them apart by the
 `type` field, as GeoJSON does.
 
 Features are records with a `geometry` field and any other fields beside
@@ -98,14 +98,14 @@ tables are described with [spatial.prepare](operators/geo_prepare.md).
 
 ## Precision
 
-What "precise" means for the extension, in one place.  Three things are
+What "precise" means for the package, in one place.  Three things are
 easily confused:
 
-| | What it is | In the extension |
+| | What it is | In the package |
 |---|---|---|
 | **precision of the coordinates** | the smallest step a position is computed with | the tests round positions to 1e-7 degree: 1.1 cm north–south, 0.76 cm east–west at 46.8° N; on projected coordinates, a power of 10 that keeps them under 1e9 units (the centimetre for metres, up to 10 000 km) |
 | **exactness of the tests** | whether the same input always gives the same, provable answer | on the rounded coordinates, the predicates, point in polygon, DE-9IM, validity and overlay compute with integers: a point on a boundary is found on it every time, whatever the floating-point rounding of its decimals |
-| **accuracy of the data** | how close the file is to the ground | from the source, not from the extension: a survey, a generalisation by the server, the 1.5 m between NAD83(CSRS) and WGS 84 |
+| **accuracy of the data** | how close the file is to the ground | from the source, not from the package: a survey, a generalisation by the server, the 1.5 m between NAD83(CSRS) and WGS 84 |
 
 Consequences of the grid: two positions closer than a step can become one,
 and a point within half a step of a boundary is reported on it.  An exact

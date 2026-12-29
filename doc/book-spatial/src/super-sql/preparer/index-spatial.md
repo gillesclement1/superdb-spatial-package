@@ -2,7 +2,7 @@
 
 The operators of [Query](../interroger/intro.md) that relate layers (which
 polygon holds each point, which polygons meet) read tables prepared once per
-layer: the extension's spatial index, kept in a SuperDB database, in place of
+layer: the package's spatial index, kept in a SuperDB database, in place of
 a GiST index.
 
 | Entry | Kind | What it does |

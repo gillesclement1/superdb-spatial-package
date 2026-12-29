@@ -2,7 +2,7 @@
 
 "Which features are in this box?" is the first step of most spatial queries: the filter before the exact test
 (see [Boxes, Indexes and Spatial Joins](geospatial/boxes.md)).  On a large layer, the query should not even read
-the features that lie far from the box.  The extension answers in the way of the
+the features that lie far from the box.  The package answers in the way of the
 [algebraic data model](adm.md): no structure beside the data, only values that any query can read.  Three ordinary
 pieces, put together, do the work of a coarse spatial index:
 
@@ -24,7 +24,7 @@ page says what each piece gives now, and what is left to do.
 ## The Stored Bounding Box
 
 RFC 7946 (section 5) lets a GeoJSON geometry carry its box, `[west, south, east, north]`; the named types of the
-extension have the same field (`bbox?:BBox`, with `type BBox = [float64]`).  [spatial.addbbox](super-sql/functions/st_bbox.md#spatialaddbbox)
+package have the same field (`bbox?:BBox`, with `type BBox = [float64]`).  [spatial.addbbox](super-sql/functions/st_bbox.md#spatialaddbbox)
 computes it once, when a layer is loaded, and the predicates read it: a point outside the box of a polygon is
 answered without walking the rings (see [The Stored Bounding Box](super-sql/functions/st_bbox.md#the-stored-bounding-box)
 for the list of functions).  A point gets no box: it is its own box.
@@ -115,7 +115,7 @@ keep in step with the table.
   whose longitude and latitude are fields of the record; for lines and polygons, the boxes are in the array `bbox`,
   and the frames are not skipped.  Teaching the zone maps the elements of an array, in a general way (their format
   and the pruning), is the next step.
-- **Layers are not sorted at load.**  The extension has no operator that computes a Morton or Hilbert key, or that
+- **Layers are not sorted at load.**  The package has no operator that computes a Morton or Hilbert key, or that
   sorts a layer by one; a layer stays in the order it was written, unless the query that writes it sorts it (with
   `spatial.geohash`, as above).
 - **A coarse index, not a join.**  The zone maps help a query that filters one layer by a fixed box.  To relate two

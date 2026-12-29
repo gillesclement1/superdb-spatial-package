@@ -54,16 +54,16 @@ every statistic.  A unit without a row is an island.  Delete a matrix with `supe
 or give the new one another name.
 
 **`spatial.weights_contig <wid>, <queen>`**: polygons that share at least one vertex (`<queen>` true) or at least two
-(`<queen>` false, "rook"), vertices compared on the extension's grid of 1e-7 degree.  This is spdep's
+(`<queen>` false, "rook"), vertices compared on the package's grid of 1e-7 degree.  This is spdep's
 `poly2nb`, which compares vertices too (with a snap of 9e-8 degree for geographic coordinates): two polygons that
 touch along an edge without sharing its vertices are not neighbours, in either.  Layers whose shared boundaries are
 the same lines (municipalities, census areas) have shared vertices.  Weights 1.
 
 **`spatial.weights_knn <wid>, <layer>, <k>`**: the `<k>` nearest other points of the layer (1 ≤ k ≤ 100), from
 [spatial.knn_others](geo_knn.md), weights 1.  The relation is not symmetric.  spdep measures great-circle distances
-(`longlat = TRUE`), the extension geodesic ones on the ellipsoid: two neighbours at nearly the same distance (a few
+(`longlat = TRUE`), the package geodesic ones on the ellipsoid: two neighbours at nearly the same distance (a few
 millimetres apart) can swap ranks, and the k-th one then differs.  On a regular grid, several neighbours are at
-exactly the same distance: which of them is the k-th is a tie that spdep and the extension break differently.
+exactly the same distance: which of them is the k-th is a tie that spdep and the package break differently.
 
 **`spatial.weights_dist <wid>, <layer>, <d1>, <d2>, <alpha>`**: the other points of the layer at a geodesic distance
 between `<d1>` and `<d2>` metres, bounds included (`dnearneigh(…, d1, d2)` in kilometres, `bounds = c("GE",

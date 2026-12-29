@@ -16,7 +16,7 @@ which one a result used.
 ## Weights in a table
 
 Every statistic of autocorrelation compares each unit with its neighbours.  The neighbours and their weights are a
-**spatial weights matrix**, almost all zeros; the extension keeps only its non-zero cells, as rows `{wid, i, j, w}`
+**spatial weights matrix**, almost all zeros; the package keeps only its non-zero cells, as rows `{wid, i, j, w}`
 of one table, `geo_weights`, shared by every matrix of the database: `wid` names the matrix, `j` is a neighbour of
 `i` and `w` its weight.  It is R's `listw` object as a table: built once, kept, read by every statistic, and
 inspected with ordinary queries.  An id without a row is an **island**, a unit without neighbours.

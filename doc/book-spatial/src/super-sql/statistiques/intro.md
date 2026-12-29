@@ -2,7 +2,7 @@
 
 Are high values next to high values?  Where are the hot spots?  Which small towns have a rate that only looks
 extreme because they are small?  Where is the centre of a set of places, and how spread out?  These questions are
-answered in R by `spdep`, `spatstat` and `aspace`; PostGIS has no function for them.  The extension gives the
+answered in R by `spdep`, `spatstat` and `aspace`; PostGIS has no function for them.  The package gives the
 same numbers as R, computed in SuperSQL on the rows of a database.
 
 | Category | What it answers | R |
@@ -33,7 +33,7 @@ same numbers as R, computed in SuperSQL on the rows of a database.
 The formulas and conventions are spdep's, spatstat's and aspace's, option for option (R's defaults, unless a page
 says otherwise), and `validation/geostat/validate.sh` compares every number with R's on test data: neighbours
 identical, statistics within a relative 1e-12 or better.  p-values are analytic (the normal approximation), two-sided,
-except those of the permutation tests: `validation/geostat/validate2.sh` checks these on the extension's own
+except those of the permutation tests: `validation/geostat/validate2.sh` checks these on the package's own
 permutations (R applies spdep's statistic to them: the same numbers) and against R's (within the Monte Carlo
 error).  `validation/geostat/validate3.sh` checks kriging and the cross-validations against gstat, and the relative
 risk against spatstat.  The page of each operator names the R call it reproduces.

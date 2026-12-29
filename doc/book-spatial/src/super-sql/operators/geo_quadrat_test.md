@@ -49,7 +49,7 @@ quadrats otherwise.
 
 **The same numbers as spatstat.**  On a rectangle, every number within a relative 1e-11.  On a polygon, spatstat
 clips the quadrats with polyclip, which rounds the coordinates to integers of its own scale: its areas are off by
-up to 5e-9, and so is its X2.  The extension clips exactly (Sutherland and Hodgman): its areas agree with GEOS's
+up to 5e-9, and so is its X2.  The package clips exactly (Sutherland and Hodgman): its areas agree with GEOS's
 within 1e-13, its X2 with the test computed in R from those areas within 1e-12, and with spatstat's own within 2e-7.
 
 **Limits.**  `nx` and `ny` are integers from 1, at most 10,000 quadrats; fewer than 2 quadrats meeting the window

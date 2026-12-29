@@ -42,7 +42,7 @@ de la superposition spatiale), puis conserve les faces que les anneaux entourent
 Un résultat valide n'a pas nécessairement la forme attendue : les parties d'un MultiPolygon qui se chevauchent
 perdent leur superficie commune, qui devient un trou, et un trou situé hors de son anneau extérieur devient un
 polygone distinct. Il est donc recommandé de comparer les superficies avant et après la réparation. PostGIS conserve
-également les parties réduites à des lignes ou à des points (dans une GeometryCollection). L'extension, elle, ne
+également les parties réduites à des lignes ou à des points (dans une GeometryCollection). Le package, lui, ne
 conserve que les polygones, comme `ST_CollectionExtract(ST_MakeValid(g), 3)`. Dans ces cas comme dans les autres,
 les superficies obtenues sont identiques à celles de GEOS.
 

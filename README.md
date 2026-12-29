@@ -2,14 +2,14 @@
 
 Spatial packages for [SuperDB](https://superdb.org) (`spatial` and `postgis`), written entirely in SuperSQL.
 
-> **Prototype 3.0.**  The extension as two SuperSQL packages, `spatial` and `postgis`, loaded
+> **Prototype 3.0.**  The spatial library as two SuperSQL packages, `spatial` and `postgis`, loaded
 > with `import`.  It needs SuperDB with packages, from a pull request that is **not merged yet**
 > ([superdb/super#7807](https://github.com/superdb/super/pull/7807)).  The stable version, 2.x, lives in
 > [superdb-spatial-extension](https://github.com/gillesclement1/superdb-spatial-extension); its book is at [gillesclement1.github.io/superdb-spatial-extension](https://gillesclement1.github.io/superdb-spatial-extension/)
 > (also [in French](https://gillesclement1.github.io/superdb-spatial-extension/fr/)).  The book of this repository is at
 > [gillesclement1.github.io/superdb-spatial-package](https://gillesclement1.github.io/superdb-spatial-package/) (sources in `doc/book-spatial/` and `doc/book-spatial-fr/`; see [The book](#the-book-docbook-spatial) to build it).
 
-The extension adds geometric operations comparable to part of PostGIS: geodesic areas and distances on the
+The packages add geometric operations comparable to part of PostGIS: geodesic areas and distances on the
 WGS 84 ellipsoid, exact point in polygon, relations and DE-9IM matrices of polygon layers, areas of intersection,
 validity, simplification, rasterization, polygon overlay (intersection, difference, union, symmetric difference), buffers,
 and more than a hundred scalar functions named after their PostGIS counterparts (`spatial.area`, `spatial.contains`,
@@ -21,13 +21,13 @@ patches of the branch [`spatial-engine`](https://github.com/gillesclement1/super
 Geometries are GeoJSON values or their typed form (named types `spatial.Point`, …, `geo-types.spq`), longitude then
 latitude in degrees (WGS 84).
 
-> The extension is a working prototype. It is not part of SuperDB, and its names and signatures may still change.
+> The package is a working prototype. It is not part of SuperDB, and its names and signatures may still change.
 
-![Architecture of the SuperDB spatial extension](docs/architecture/architecture.png)
+![Architecture of the SuperDB spatial package](docs/architecture/architecture.png)
 
 ## Thinking in SuperDB's data model
 
-SuperDB is built on an [algebraic data model](https://superdb.org/adm.html), and the extension follows it
+SuperDB is built on an [algebraic data model](https://superdb.org/adm.html), and the package follows it
 instead of bolting a geometry column type onto it:
 
 - **A geometry is a value, not an opaque blob.** It is a GeoJSON geometry read as an ordinary SuperDB record,
@@ -177,7 +177,7 @@ super -j -c "values {a, b, geometry}" i.bsup
 ## The book (`doc/book-spatial/`)
 
 The user documentation, an [mdBook](https://rust-lang.github.io/mdBook/) with the structure of the
-SuperDB book (online: [gillesclement1.github.io/superdb-spatial-package](https://gillesclement1.github.io/superdb-spatial-package/)): the extension in the algebraic data model, differences with PostGIS, spatial joins, getting
+SuperDB book (online: [gillesclement1.github.io/superdb-spatial-package](https://gillesclement1.github.io/superdb-spatial-package/)): the package in the algebraic data model, differences with PostGIS, spatial joins, getting
 started, and a page for every operator, function and multi-step operation. `src/lib/` and `src/scripts/` are
 copies of `lib/` and `scripts/` (the examples run there); keep them identical.
 
@@ -267,6 +267,6 @@ sh validation/concave/validate.sh /tmp/clouds.jsonl /tmp/concave-check 0.2
 
 ## Licence
 
-© Gilles Clément, Conseil Stratégique, Inc. BSD 3-Clause, see [LICENSE](LICENSE). This extension is an independent project; it is not part of SuperDB, which
+© Gilles Clément, Conseil Stratégique, Inc. BSD 3-Clause, see [LICENSE](LICENSE). This package is an independent project; it is not part of SuperDB, which
 has its own licence (SuperDB Source Available License).  The BSD licence does not cover the folders of `data/`: each one carries its own licence (CC BY 4.0, ODbL 1.0 or the end-use licence of ECCC) in its
 `NOTICE` file.

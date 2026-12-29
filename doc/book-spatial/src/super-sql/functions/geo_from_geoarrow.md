@@ -23,7 +23,7 @@ stays null.
 - `digits` rounds the coordinates to that many decimals: 7 (about 1 cm) matches GDAL's GeoJSONSeq in EPSG:4326
   and the 1e-7 degree grid of the predicates; -1 keeps every digit.
 - `rewind` true orients the polygons as RFC 7946 (outer rings counter-clockwise, holes clockwise), as GeoJSONSeq
-  does.  None of the operators of this extension needs it: it serves only to compare with a GeoJSONSeq export.
+  does.  None of the operators of this package needs it: it serves only to compare with a GeoJSONSeq export.
 
 For a whole file, the operator [spatial.geoarrow_rows](../operators/geo_geoarrow.md) applies it to every row.
 

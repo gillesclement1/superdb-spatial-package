@@ -44,7 +44,7 @@ La surface s'écrit `f(p) = sum_i c_i K(|p - p_i|) + d0 + d1 x + d2 y`, avec `K(
 fields) et r en mètres. `<lambda>` s'exprime donc dans l'unité de K, et une même valeur produit un lissage plus fort
 lorsque les points sont plus rapprochés. Elle varie de 0 à 1e300 : l'opérateur divise le système par son plus grand
 élément diagonal avant de le résoudre, et à 1e200 la spline se confond avec le plan des moindres carrés des points.
-Lorsque lambda n'est pas fourni, `Tps` de fields le détermine par validation croisée généralisée ; l'extension en fait
+Lorsque lambda n'est pas fourni, `Tps` de fields le détermine par validation croisée généralisée ; le package en fait
 un paramètre explicite.
 
 L'opérateur projette les points et les cibles en mètres dans `<epsg>`, comme [spatial.kest](geo_kest.md) : les codes en
@@ -63,7 +63,7 @@ Québec avec 0, 10 000 et 10 000 000. Les nombres concordent à 2e-10 près e
 meuse. `Tps` refuse `lambda = 0` ; pour ce cas, la référence résout les mêmes équations dans R. Sur les 400 points
 avec `<lambda>` à 0, le système est mal conditionné : des points distants de 42 m dans une couche de 85 km donnent un
 conditionnement de 1e7, et des termes un million de fois plus grands que les valeurs. La surface de R passe alors par les
-points à 2e-9 près, celle de l'extension à 8e-10 près, et les deux concordent à 2,2e-9 près.
+points à 2e-9 près, celle du package à 8e-10 près, et les deux concordent à 2,2e-9 près.
 
 Voici les mesures sur des sous-ensembles des 1 334 centroïdes municipaux du Québec (un champ synthétique), avec
 1 600 cibles et `<lambda>` à 1 000 000 :

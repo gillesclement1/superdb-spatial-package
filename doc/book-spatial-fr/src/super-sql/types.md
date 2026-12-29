@@ -1,7 +1,7 @@
 # Types {#types}
 
-Tout ce que l'extension lit et écrit est une valeur SuperDB ordinaire, dont SuperDB infère et vérifie le type (voir
-[Les données spatiales dans le modèle de données algébrique](../adm.md)). L'extension ne déclare que les types nommés
+Tout ce que le package lit et écrit est une valeur SuperDB ordinaire, dont SuperDB infère et vérifie le type (voir
+[Les données spatiales dans le modèle de données algébrique](../adm.md)). Le package ne déclare que les types nommés
 des géométries (voir [Types nommés](#named-types)). Cette page décrit les types auxquels renvoient les synopsis des
 pages d'opérateurs et de fonctions.
 
@@ -44,7 +44,7 @@ suivants :
 | `MultiPolygon` | `{type:string,coordinates:[[[[float64]]]]}` |
 | `geometry` | n'importe lequel des types ci-dessus |
 
-Une position s'écrit `[longitude, latitude]`, en degrés WGS 84. L'extension accepte une troisième valeur (l'altitude),
+Une position s'écrit `[longitude, latitude]`, en degrés WGS 84. Le package accepte une troisième valeur (l'altitude),
 que les mesures ignorent ; [spatial.force2d](functions/st_editors.md) la retire. Un polygone est un tableau d'anneaux :
 l'anneau extérieur d'abord, puis ses trous. Chaque anneau est fermé : sa dernière position reprend la première. Le
 sens de parcours des anneaux n'a pas d'importance en entrée.
@@ -60,7 +60,7 @@ et ses membres doivent être des géométries simples, et non des collections :
 | toutes les autres fonctions et tous les autres opérateurs (prédicats, `spatial.distance`, `spatial.centroid`, `spatial.transform`, …) | une erreur : décomposez d'abord la collection en ses membres |
 
 Certains genres partagent un même type d'enregistrement (MultiPoint et LineString, MultiLineString et Polygon). Comme
-le GeoJSON, l'extension les distingue donc par le champ `type`.
+le GeoJSON, le package les distingue donc par le champ `type`.
 
 Les entités sont des enregistrements dotés d'un champ `geometry` et de n'importe quels autres champs, par exemple
 `{name:string,geometry:Polygon}`. Une fois les entités GeoJSON lues sous forme de lignes, aucune
@@ -90,14 +90,14 @@ les tables.
 
 ## Précision {#precision}
 
-Cette section précise ce que recouvre la notion de précision dans l'extension. Trois notions sont fréquemment
+Cette section précise ce que recouvre la notion de précision dans le package. Trois notions sont fréquemment
 confondues :
 
-| | Définition | Dans l'extension |
+| | Définition | Dans le package |
 |---|---|---|
 | **précision des coordonnées** | le plus petit pas de calcul d'une position | les tests arrondissent les positions à 1e-7 degré : 1,1 cm nord-sud, 0,76 cm est-ouest à 46,8° N ; sur des coordonnées projetées, une puissance de 10 qui les maintient sous 1e9 unités (le centimètre pour des mètres, jusqu'à 10 000 km) |
 | **exactitude des tests** | la garantie démontrable qu'une même entrée produit toujours la même réponse | sur les coordonnées arrondies, les prédicats, le point dans un polygone, la DE-9IM, la validité et la superposition calculent en entiers : un point situé sur une frontière y est toujours détecté, quel que soit l'arrondi en virgule flottante de ses décimales |
-| **exactitude des données** | l'écart entre les données du fichier et la réalité du terrain | elle dépend de la source, et non de l'extension : un levé, une généralisation par le serveur, les 1,5 m qui séparent NAD83(SCRS) de WGS 84 |
+| **exactitude des données** | l'écart entre les données du fichier et la réalité du terrain | elle dépend de la source, et non du package : un levé, une généralisation par le serveur, les 1,5 m qui séparent NAD83(SCRS) de WGS 84 |
 
 La grille a des conséquences : deux positions séparées par moins d'un pas peuvent se confondre, et un point situé à
 moins d'un demi-pas d'une frontière est considéré comme situé sur celle-ci. Un test exact appliqué à une frontière

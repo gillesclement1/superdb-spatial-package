@@ -56,25 +56,25 @@ Construisez une matrice une seule fois, puis employez-la dans toutes les statist
 île. Pour supprimer une matrice, exécutez `super db delete -where "wid == '…'"`, ou donnez un autre nom à la nouvelle.
 
 **`spatial.weights_contig <wid>, <queen>`** relie les polygones qui partagent au moins un sommet (`<queen>` vrai) ou au
-moins deux (`<queen>` faux, contiguïté de type tour). L'opérateur compare les sommets sur la grille de 1e-7 degré de
-l'extension. C'est l'équivalent de `poly2nb` de spdep, qui compare lui aussi les sommets (avec une tolérance
+moins deux (`<queen>` faux, contiguïté de type tour). L'opérateur compare les sommets sur la grille de 1e-7 degré du
+package. C'est l'équivalent de `poly2nb` de spdep, qui compare lui aussi les sommets (avec une tolérance
 d'alignement de 9e-8 degré pour les coordonnées géographiques) : ni l'un ni l'autre ne considère comme voisins deux
 polygones qui se touchent le long d'une arête sans en partager les sommets. Les couches dont les frontières communes
 suivent les mêmes lignes (municipalités, secteurs de recensement) partagent leurs sommets. Le poids vaut 1.
 
 **`spatial.weights_knn <wid>, <layer>, <k>`** retient, pour chaque point, les `<k>` autres points les plus proches de la
 couche (1 ≤ k ≤ 100), issus de [spatial.knn_others](geo_knn.md), avec un poids de 1. La relation n'est pas symétrique.
-spdep mesure les distances sur des arcs de grand cercle (`longlat = TRUE`), et l'extension, des distances
+spdep mesure les distances sur des arcs de grand cercle (`longlat = TRUE`), et le package, des distances
 géodésiques sur l'ellipsoïde. Deux voisins presque à la même distance (à quelques millimètres près) peuvent donc
 échanger leur rang, et le k-ième voisin diffère alors. Sur une grille régulière, plusieurs voisins se trouvent
-exactement à la même distance : spdep et l'extension départagent différemment cette égalité au k-ième rang.
+exactement à la même distance : spdep et le package départagent différemment cette égalité au k-ième rang.
 
 **`spatial.weights_dist <wid>, <layer>, <d1>, <d2>, <alpha>`** retient les autres points de la couche situés à une
 distance géodésique comprise entre `<d1>` et `<d2>` mètres, bornes incluses (comme `dnearneigh(…, d1, d2)` en
 kilomètres, avec `bounds = c("GE", "LE")`). Avec `<alpha>` à 0, les poids valent 1. Avec un `<alpha>` positif, ils
 valent l'inverse de la distance, `d^-alpha`, avec `d` en mètres ; deux points au même endroit produisent alors une
 ligne d'erreur, puisque le poids serait infini. `nb2listwdist(…, type = "idw", longlat = TRUE)` de spdep mesure en
-kilomètres : ses poids valent 1000^alpha fois ceux de l'extension, et redeviennent identiques une fois standardisés
+kilomètres : ses poids valent 1000^alpha fois ceux du package, et redeviennent identiques une fois standardisés
 par ligne. Dans les zones denses, le nombre de paires croît comme le carré de la distance : à 50 km, les 3 617 écoles
 du Québec forment 2,2 millions de paires (5 s, 0,8 Go).
 

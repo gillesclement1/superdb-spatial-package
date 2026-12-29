@@ -48,7 +48,7 @@ positive (l'hypothèse alternative par défaut de spdep, « greater »).
 
 Comme spdep (`adjust.n = TRUE`), l'opérateur compte dans `n` les unités qui ont un voisin parmi les lignes (les autres
 vont dans `n_islands`), et le coefficient d'aplatissement emploie ce n. geary.test garde le nombre total d'unités dans
-quelques termes de la variance, et l'extension fait de même. L'opérateur soustrait la plus petite valeur de toutes les
+quelques termes de la variance, et le package fait de même. L'opérateur soustrait la plus petite valeur de toutes les
 autres avant le centrage, afin de préserver la précision de valeurs comme 1e9 augmentées de petits nombres. Des valeurs
 toutes égales (variance nulle) ou moins de 4 unités avec un voisin produisent une erreur ; une valeur null ou NaN est
 écartée et renvoyée sous forme d'erreur. Sur les 1 281 municipalités du Québec (contiguïté de type reine, standardisée

@@ -28,8 +28,8 @@ multiligne, `[[[{x, y}]]]` pour un multipolygone. `spatial.from_geoarrow` conver
 - `digits` arrondit les coordonnées à ce nombre de décimales. La valeur 7 (environ 1 cm) correspond au GeoJSONSeq de
   GDAL en EPSG:4326 et à la grille de 1e-7 degré des prédicats ; -1 garde tous les chiffres.
 - `rewind` à true oriente les polygones selon le RFC 7946 (anneaux extérieurs dans le sens antihoraire, trous dans
-  le sens horaire), comme le fait GeoJSONSeq. GDAL n'oriente pas les polygones GeoArrow. Aucun opérateur de
-  l'extension ne l'exige : `spatial.prepare_area` oriente lui-même ses arêtes, `spatial.validate` accepte tout sens de
+  le sens horaire), comme le fait GeoJSONSeq. GDAL n'oriente pas les polygones GeoArrow. Aucun opérateur du
+  package ne l'exige : `spatial.prepare_area` oriente lui-même ses arêtes, `spatial.validate` accepte tout sens de
   parcours, et les superficies additionnent des valeurs absolues. Ce paramètre sert seulement à comparer le résultat
   avec un export GeoJSONSeq.
 

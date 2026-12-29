@@ -3,7 +3,7 @@
 Les valeurs élevées côtoient-elles d'autres valeurs élevées ? Où se trouvent les points chauds ? Quelles petites villes
 affichent un taux qui ne paraît extrême qu'en raison de leur taille ? Où se situe le centre d'un ensemble de lieux, et
 quelle est sa dispersion ? En R, `spdep`, `spatstat` et `aspace` répondent à ces questions, alors que PostGIS n'offre
-aucune fonction pour les traiter. L'extension produit les mêmes résultats numériques que R, calculés en SuperSQL sur les
+aucune fonction pour les traiter. Le package produit les mêmes résultats numériques que R, calculés en SuperSQL sur les
 lignes d'une base de données.
 
 | Catégorie | Questions traitées | R |
@@ -35,12 +35,12 @@ lignes d'une base de données.
 
 ## Les mêmes nombres que R {#the-same-numbers-as-r}
 
-L'extension reprend les formules et les conventions de spdep, de spatstat et d'aspace, option pour option (avec les
+Le package reprend les formules et les conventions de spdep, de spatstat et d'aspace, option pour option (avec les
 valeurs par défaut de R, sauf mention contraire sur une page). Le script `validation/geostat/validate.sh` compare
 chaque résultat à celui de R sur des données d'essai : les voisins sont identiques, et les statistiques concordent à
 1e-12 près en valeur relative, ou mieux. Les valeurs p sont analytiques (approximation normale) et bilatérales, sauf
 celles des tests par permutation. `validation/geostat/validate2.sh` vérifie ces dernières de deux façons : sur les
-permutations de l'extension elle-même, auxquelles R applique la statistique de spdep pour obtenir les mêmes résultats,
+permutations du package lui-même, auxquelles R applique la statistique de spdep pour obtenir les mêmes résultats,
 et par rapport aux permutations de R, à l'erreur de Monte-Carlo près. `validation/geostat/validate3.sh` compare le
 krigeage et les validations croisées à gstat, et le risque relatif à spatstat. La page de chaque opérateur nomme
 l'appel R qu'il reproduit.

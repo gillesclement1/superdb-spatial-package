@@ -52,7 +52,7 @@ The distances are `r = k × rmax / nr` for `k = 0 .. nr`.  For each r (n points,
 | `trans` | each pair weighted by `A / ((a - |dx|)(b - |dy|))`, the inverse of the share of the a × b rectangle where the pair could be moved, at most 100; rectangle only | `"translate"` |
 | `iso` | each pair weighted by 2π over the angle of the circle about i through j that lies inside the rectangle, at most 100; rectangle only | `"isotropic"` (Ripley) |
 
-`trans` and `iso` are null for a polygon window (spatstat computes them there too; the extension does not yet), and
+`trans` and `iso` are null for a polygon window (spatstat computes them there too; the package does not yet), and
 for r at or beyond half the diagonal of the rectangle, as spatstat.  The `l_*` columns are `sqrt(K / π)` of each.
 The border correction is the one for any window, and spatstat's default for many points.
 
@@ -60,7 +60,7 @@ The border correction is the one for any window, and spatstat's default for many
 with a hole and a small rectangle where r passes half the diagonal: within a relative 1e-11.  spatstat itself has
 two ways of computing: for a rectangle with evenly spaced r, or for the corrections none and border alone, it calls
 its C code (`Krect.engine`, `Kborder.engine`); for a polygon with translate or isotropic, an R path that puts
-distances in bins.  The two disagree on two points, and the extension follows the C code: points at the same place
+distances in bins.  The two disagree on two points, and the package follows the C code: points at the same place
 count at r = 0 (the R path gives 0), and the border correction uses the exact distance to the edge (the R path, its
 bin, here up to 2 % apart).
 

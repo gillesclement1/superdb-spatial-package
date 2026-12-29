@@ -4,7 +4,7 @@ SuperDB repose sur le [modèle de données algébrique](https://superdb.org/adm.
 (ADM, pour *algebraic data model*) : un système de types unique, dans lequel une ligne relationnelle (un
 enregistrement, c'est-à-dire un type produit) et une valeur JSON (un type somme) ne sont que deux cas particuliers
 ([Enter Algebraic Data](https://superdb.org/adm.html#enter-algebraic-data)). Ce chapitre montre ce que l'ADM apporte
-aux données spatiales, à travers les trois principes de l'extension : la géométrie est une donnée, le traitement
+aux données spatiales, à travers les trois principes du package : la géométrie est une donnée, le traitement
 spatial est une requête, un index spatial est une table. Il se termine par une comparaison avec l'architecture de la
 plupart des bases de données spatiales. Chaque section renvoie à la partie correspondante du livre de SuperDB. Si
 l'ADM est nouveau pour vous, lisez d'abord [son chapitre](https://superdb.org/adm.html).
@@ -15,7 +15,7 @@ Un point dans la ville de Québec, écrit en GeoJSON :
 ```
 {"type":"Point","coordinates":[-71.2,46.8]}
 ```
-L'extension n'ajoute aucun type géométrique au moteur. Lue à partir d'un fichier, une géométrie est un objet
+Le package n'ajoute aucun type géométrique au moteur. Lue à partir d'un fichier, une géométrie est un objet
 [GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946) que SuperDB traite comme un
 [enregistrement](https://superdb.org/super-sql/types/record.html) ordinaire. Son type est un type d'enregistrement
 ordinaire, que SuperDB infère, affiche et vérifie comme n'importe quel autre
@@ -140,7 +140,7 @@ et une valeur absente demeurent ainsi distincts.
 Comme l'exige GeoJSON, les coordonnées sont la longitude et la latitude en degrés (WGS 84) : il n'y a pas de SRID
 (`spatial.transform` convertit vers les systèmes projetés et à partir d'eux ; voir [Dans quel système est une géométrie ?](geospatial/coordinates.md#which-system-is-a-geometry-in)).
 Ce sont des [nombres float64](https://superdb.org/super-sql/types/numbers.html) ordinaires de la base de données.
-Pour chaque test de position (de quel côté d'une arête se trouve un point, deux arêtes se croisent-elles), l'extension
+Pour chaque test de position (de quel côté d'une arête se trouve un point, deux arêtes se croisent-elles), le package
 les arrondit à une grille de 1e-7 degré et calcule avec des entiers `int64`. Un pas de cette grille vaut 1,1 cm du
 nord au sud, et moins d'est en ouest loin de l'équateur : 0,76 cm à 46,8° N. Sur les coordonnées arrondies, les tests
 sont exacts : un point situé sur une frontière est déclaré sur la frontière, alors que la virgule flottante binaire
@@ -156,7 +156,7 @@ au moyen des opérateurs ordinaires du langage.
 Comme toute autre donnée, une couche se lit et s'écrit en JSON, en CSV, en Parquet ou en
 [BSUP](https://superdb.org/formats/bsup.html)
 ([Input](https://superdb.org/command/input.html),
-[Output](https://superdb.org/command/output.html)) : GeoJSON sert de format d'entrée et de sortie, et l'extension convertit le
+[Output](https://superdb.org/command/output.html)) : GeoJSON sert de format d'entrée et de sortie, et le package convertit le
 [GeoParquet](super-sql/operators/geo_geoarrow.md) à l'entrée.
 
 ### Valeur absente et valeur nulle {#missing-is-not-null}
@@ -202,7 +202,7 @@ entières, voir [Joindre sur un prédicat spatial](joins.md).)
 
 ## Les index spatiaux comme tables {#spatial-indexes-as-tables}
 
-Les structures que l'extension calcule à partir des géométries sont, elles aussi, des valeurs. Les tables qui jouent
+Les structures que le package calcule à partir des géométries sont, elles aussi, des valeurs. Les tables qui jouent
 le rôle d'un index spatial (arêtes, bandes, rectangles englobants ; voir [spatial.prepare](super-sql/operators/geo_prepare.md)) sont des
 [tables](https://superdb.org/database/intro.html) ordinaires de la base de données. Elles contiennent des
 enregistrements à coordonnées entières, que toute requête peut lire, et les prédicats deviennent des jointures sur
@@ -221,7 +221,7 @@ pourquoi GeoJSON inscrit le genre de géométrie dans un champ `type`, sous form
 des formes du chapitre sur l'ADM, l'une de celles qu'emploient les applications pour écrire en JSON l'étiquette d'un
 type somme
 ([The Algebraic Boomerang](https://superdb.org/adm.html#the-algebraic-boomerang)).
-À l'entrée GeoJSON, l'extension lit ce champ, comme tout lecteur GeoJSON.
+À l'entrée GeoJSON, le package lit ce champ, comme tout lecteur GeoJSON.
 
 L'ADM offre une meilleure place à cette information : le type lui-même. Un
 [type nommé](https://superdb.org/super-sql/types/named.html) par genre de
@@ -283,7 +283,7 @@ géométries, avec une variante par genre
 ([Unions](https://superdb.org/super-sql/types/union.html),
 [aiguillage sur une union](https://superdb.org/super-sql/types/union.html#union-dispatch),
 [sum_type](https://superdb.org/super-sql/functions/types/sum_type.html)).
-Depuis la version 2.0, l'extension emploie des types nommés, déclarés dans `geo-types.spq`, sans champ `type`. Elle
+Depuis la version 2.0, la bibliothèque emploie des types nommés, déclarés dans `geo-types.spq`, sans champ `type`. Elle
 lit encore l'étiquette `type` de l'entrée GeoJSON, mais une seule fois, pour typer la valeur (voir
 [Requêtes sur les géométries typées](super-sql/typed-geometries.md) et
 [Migrer vers la 2.0](migration-2.0.md)).
@@ -352,6 +352,6 @@ L'ADM répond à chacun de ces points, comme l'ont montré les sections précéd
 * [Declarations](https://superdb.org/super-sql/declarations/intro.html) :
   [fonctions](https://superdb.org/super-sql/declarations/functions.html) et
   [opérateurs](https://superdb.org/super-sql/declarations/operators.html),
-  dont l'extension est entièrement constituée
+  dont le package est entièrement constitué
 * [Operators](https://superdb.org/super-sql/operators/intro.html) et
   [Functions](https://superdb.org/super-sql/functions/intro.html) de SuperSQL

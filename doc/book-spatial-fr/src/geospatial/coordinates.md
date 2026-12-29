@@ -41,7 +41,7 @@ super -s -c "import spatial
 ```
 
 Traiter la longitude et la latitude comme des x et des y en mètres fausse donc toute distance ou toute superficie, et
-l'erreur varie d'une latitude à l'autre. C'est pourquoi l'extension effectue ses mesures en mètres, sur un
+l'erreur varie d'une latitude à l'autre. C'est pourquoi le package effectue ses mesures en mètres, sur un
 modèle de la forme de la Terre (voir plus bas et à la page suivante).
 
 ## Une carte plane d'une Terre courbe {#a-flat-map-of-a-curved-earth}
@@ -52,7 +52,7 @@ comprendre ces déformations :
 
 - **La forme de la Terre.** Pour calculer à partir de la longitude et de la latitude, on modélise la Terre par un
   *ellipsoïde* : une sphère légèrement aplatie aux pôles (d'environ 21 km sur 6 378). Le GPS utilise l'ellipsoïde
-  **WGS 84**, et l'extension aussi.
+  **WGS 84**, et le package aussi.
 - **Coordonnées géographiques et coordonnées projetées.** La longitude et la latitude sont des coordonnées
   *géographiques* : deux angles mesurés sur l'ellipsoïde. Une *projection* est une formule qui les convertit en
   coordonnées *projetées*, un x et un y en mètres sur un plan, comme sur une carte papier.
@@ -74,7 +74,7 @@ codes reviennent dans ce livre :
 
 > [!NOTE]
 > Les données officielles du Québec utilisent NAD83(SCRS) (EPSG:4617), un système de référence qui s'écarte d'environ
-> 1,5 m de WGS 84 au Québec. L'extension traite les deux comme un seul système.
+> 1,5 m de WGS 84 au Québec. Le package traite les deux comme un seul système.
 
 ## Les trois systèmes côte à côte {#the-three-systems-side-by-side}
 
@@ -118,10 +118,10 @@ endroit, l'un en degrés, l'autre en mètres de la conique conforme de Lambert d
 extérieure aux nombres permet de trancher.
 
 > [!IMPORTANT]
-> **Hypothèse clé : le système de référence de coordonnées.** Une géométrie de l'extension ne porte aucun système de
-> référence, et `spatial.srid` renvoie toujours 4326. L'extension déduit l'interprétation d'une géométrie de ses
-> seules coordonnées. Si une coordonnée dépasse 360 en valeur absolue, elle tient la géométrie pour projetée et la
-> mesure dans le plan, dans l'unité de ses coordonnées. Sinon, elle la lit comme une longitude et une latitude en
+> **Hypothèse clé : le système de référence de coordonnées.** Une géométrie du package ne porte aucun système de
+> référence, et `spatial.srid` renvoie toujours 4326. Le package déduit l'interprétation d'une géométrie de ses
+> seules coordonnées. Si une coordonnée dépasse 360 en valeur absolue, il tient la géométrie pour projetée et la
+> mesure dans le plan, dans l'unité de ses coordonnées. Sinon, il la lit comme une longitude et une latitude en
 > degrés, et la mesure sur l'ellipsoïde. Des coordonnées projetées qui restent toutes sous 360 (par exemple un petit
 > repère local en mètres) sont donc lues comme des degrés, sans qu'aucune erreur ne soit signalée. Conservez vos données
 > en longitude et en latitude, ou dans une projection aux grandes coordonnées, et indiquez dans votre propre code le
@@ -138,7 +138,7 @@ super -s -c "import spatial
 {local_frame_km:11132.,lambert_m:100.}
 ```
 
-Le repère local donne 11 132 km, car l'extension lit ses coordonnées comme 100 degrés de longitude le long de
+Le repère local donne 11 132 km, car le package lit ses coordonnées comme 100 degrés de longitude le long de
 l'équateur. En Lambert du Québec, les coordonnées dépassent 360, et la réponse est juste.
 
 `spatial.transform` se fie de la même façon à son premier code. Si on lui passe un point en degrés,

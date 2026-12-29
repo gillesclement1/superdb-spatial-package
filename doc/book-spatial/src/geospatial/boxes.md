@@ -63,7 +63,7 @@ of those are false candidates, boxes that meet while the shapes do not.
 
 In a database such as PostGIS, the boxes go into a *spatial index*, a tree of boxes kept beside the table, and the
 query planner walks it before it reads a row.  SuperDB has no such structure and no planner for a spatial
-condition.  The extension keeps the two steps and expresses them in what SuperDB runs well:
+condition.  The package keeps the two steps and expresses them in what SuperDB runs well:
 - **the box as data**: a geometry can carry its box, and the predicates read it
   ([Spatial Indexing the ADM Way](../spatial-indexing.md));
 - **the index as tables**: for two layers, a preparation step writes the boxes, with keys on a grid, and the

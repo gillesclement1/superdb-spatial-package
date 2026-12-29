@@ -41,7 +41,7 @@ super -s -c "import spatial
 ```
 
 So a distance or an area computed on longitude and latitude as if they were x and y in metres is wrong, and wrong
-by a different factor at each latitude.  The extension measures in metres on a model of the Earth's shape instead
+by a different factor at each latitude.  The package measures in metres on a model of the Earth's shape instead
 (below, and next page).
 
 ## A Flat Map of a Curved Earth
@@ -51,7 +51,7 @@ distortions, and different projections preserve different properties.  Three ide
 
 - **The shape of the Earth.**  To compute on longitude and latitude, the Earth is modelled as an *ellipsoid*: a
   sphere slightly flattened at the poles (by about 21 km out of 6,378).  GPS uses one called **WGS 84**, and so
-  does the extension.
+  does the package.
 - **Geographic and projected coordinates.**  Longitude and latitude are *geographic* coordinates: two angles on
   the ellipsoid.  A *projection* is a formula that turns them into *projected* coordinates, x and y in metres on a
   plane, the way a paper map does.
@@ -71,7 +71,7 @@ this book:
 
 > [!NOTE]
 > Québec's official data uses NAD83(CSRS) (EPSG:4617), a reference system about 1.5 m from WGS 84 in Québec.  The
-> extension treats the two as one.
+> package treats the two as one.
 
 ## The Three Systems Side by Side
 
@@ -112,8 +112,8 @@ The numbers of a position do not say which system they are in: `[-71.21, 46.81]`
 the same place, in degrees and in metres of Québec Lambert.  Something outside the numbers must say it.
 
 > [!IMPORTANT]
-> **Key assumption: coordinate reference system.**  A geometry of the extension carries no reference system, and
-> `spatial.srid` always answers 4326.  The extension decides how to read a geometry from its numbers alone: if any
+> **Key assumption: coordinate reference system.**  A geometry of the package carries no reference system, and
+> `spatial.srid` always answers 4326.  The package decides how to read a geometry from its numbers alone: if any
 > coordinate is beyond 360 in absolute value, the geometry is taken as projected, and measured in the plane, in
 > the units of its coordinates; otherwise it is taken as longitude and latitude in degrees, and measured on the
 > ellipsoid.  So projected coordinates that all stay within 360 (a small local frame in metres, say) are read as

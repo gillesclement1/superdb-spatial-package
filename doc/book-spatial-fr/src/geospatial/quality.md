@@ -82,7 +82,7 @@ de longitude ne vaut pas un degré de latitude (voir
 
 ## Précision des calculs {#precision-of-the-computations}
 
-Les tests exacts de l'extension calculent sur des entiers, après avoir arrondi les coordonnées à une grille de
+Les tests exacts du package calculent sur des entiers, après avoir arrondi les coordonnées à une grille de
 1e-7 degré, soit environ 1 cm. Deux positions plus proches que cela se confondent, et un point situé à moins d'un
 centimètre d'une frontière est considéré comme situé sur elle. Cette précision dépasse largement l'exactitude de la
 plupart des données ouvertes, dont les frontières sont souvent tracées au mètre près, voire plus grossièrement. La

@@ -3,7 +3,7 @@
 La plupart des requêtes spatiales commencent par une même question : « Quelles entités géographiques se trouvent dans ce
 rectangle ? » C'est le filtre qui précède le test exact (voir
 [Rectangles englobants, index et jointures spatiales](geospatial/boxes.md)). Sur une grande couche, la requête ne
-devrait même pas lire les entités éloignées de ce rectangle. L'extension y répond à la manière du
+devrait même pas lire les entités éloignées de ce rectangle. Le package y répond à la manière du
 [modèle de données algébrique](adm.md) : aucune structure annexe, seulement des valeurs que toute requête peut lire.
 Trois composants ordinaires, une fois combinés, remplissent la fonction d'un index spatial grossier :
 
@@ -27,7 +27,7 @@ chaque composant, ainsi que ce qui reste à faire.
 ## Le rectangle englobant enregistré {#the-stored-bounding-box}
 
 La RFC 7946 (section 5) permet à une géométrie GeoJSON de porter son rectangle englobant, `[west, south, east, north]`.
-Les types nommés de l'extension ont le même champ (`bbox?:BBox`, avec `type BBox = [float64]`).
+Les types nommés du package ont le même champ (`bbox?:BBox`, avec `type BBox = [float64]`).
 [spatial.addbbox](super-sql/functions/st_bbox.md#spatialaddbbox) calcule le rectangle englobant une seule fois, au chargement de
 la couche, et les prédicats la lisent ensuite : pour un point situé hors du rectangle englobant d'un polygone, la
 réponse est obtenue sans parcourir les anneaux (la liste des fonctions concernées figure dans
@@ -128,7 +128,7 @@ valeurs. Aucune structure n'est à construire, à mettre à jour ni à synchroni
   Pour les lignes et les polygones, les rectangles englobants se trouvent dans le tableau `bbox`, et aucune trame n'est
   sautée. Évolution envisagée : étendre les zone maps aux éléments d'un tableau, de façon générale (format et
   élagage).
-- **Les couches ne sont pas triées au chargement.** Aucun opérateur de l'extension ne calcule de clé de Morton ou de
+- **Les couches ne sont pas triées au chargement.** Aucun opérateur du package ne calcule de clé de Morton ou de
   Hilbert, ni ne trie une couche selon une telle clé. Une couche garde l'ordre dans lequel elle a été écrite, à moins
   que la requête qui l'écrit ne la trie (avec `spatial.geohash`, comme plus haut).
 - **Un index grossier, et non une jointure.** Les zone maps servent une requête qui filtre une couche par un

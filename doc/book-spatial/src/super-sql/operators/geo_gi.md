@@ -51,7 +51,7 @@ that are all equal).  The values should be positive counts or amounts: G is a sh
 
 The means, variances and `lag - EG` are computed from the deviations of the values to the smallest of them, not
 from Σx² - n x̄²: values such as 1e9 + 3, 1e9 + 1, … keep all their digits (spdep's localG gives NaN and Inf for
-some units there, and the same z as the extension once 1e9 is subtracted).
+some units there, and the same z as the package once 1e9 is subtracted).
 
 **Units without a value.**  Leave them out before standardising the weights: `moran.test(…, na.action = na.omit)`
 and the other functions of spdep standardise the rows again on the units kept, this library uses the weights as

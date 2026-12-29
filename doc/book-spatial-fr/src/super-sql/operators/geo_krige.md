@@ -77,7 +77,7 @@ spatial.idw.
 de krige.cv sur deux couches : 400 points en conique conforme de Lambert du Québec, et les 155 échantillons de sol du
 jeu meuse de sp (logarithme du zinc, en UTM 31N). Il emploie trois modèles, en voisinage global et en voisinage local
 (par `nmax` et `maxdist`). Chaque nombre concorde à 4e-11 près en valeur relative : 2e-13 sur la première couche. Sur
-meuse, l'écart provient de la projection, car l'UTM de l'extension s'écarte de 0,12 mm au plus de celle de PROJ ; avec
+meuse, l'écart provient de la projection, car l'UTM du package s'écarte de 0,12 mm au plus de celle de PROJ ; avec
 les mêmes coordonnées, il se réduit à 5e-15. Les résidus et les cotes z, petites différences entre deux valeurs, sont
 comparés relativement à la valeur observée : ils concordent à 6e-10 près.
 

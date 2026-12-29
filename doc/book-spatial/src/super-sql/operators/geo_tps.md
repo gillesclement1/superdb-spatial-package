@@ -59,7 +59,7 @@ with `<lambda>` 0, 10, 1,000 and 100,000, and 400 points in Quebec Lambert with 
 relative 2e-10, and 2e-11 on meuse.  `Tps` refuses `lambda = 0`; there the reference solves the same equations in
 R.  On the 400 points with `<lambda>` 0, the system is badly conditioned (points 42 m apart in a layer of 85 km:
 condition 1e7, and terms a million times larger than the values): R passes through its points within 2e-9, the
-extension within 8e-10, and the two agree within 2.2e-9.
+package within 8e-10, and the two agree within 2.2e-9.
 
 Measured on subsets of the 1,334 municipal centroids of Quebec (a synthetic field), 1,600 targets, `<lambda>`
 1,000,000:

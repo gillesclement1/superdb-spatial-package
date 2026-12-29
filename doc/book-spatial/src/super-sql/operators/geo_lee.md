@@ -37,7 +37,7 @@ L = n / Σ_i (Σ_j w_ij)² × Σ_i (Σ_j w_ij zx_j)(Σ_j w_ij zy_j) / sqrt(Σ zx
 with `zx` and `zy` the values less their means.  L is high when the neighbourhoods where x is high are those where
 y is high.  With x = y it measures the autocorrelation of one value.  `EL` and `VL` are the expectation and
 variance under randomisation, from spdep's `EGamma` and `VarGamma`; spdep builds the full n × n matrix W'W for
-them, the extension the same quantities in closed form from the pairs.  `z = (L - EL) / sqrt(VL)`, `p_greater`
+them, the package the same quantities in closed form from the pairs.  `z = (L - EL) / sqrt(VL)`, `p_greater`
 one-sided (spdep's default), `p` two-sided.
 
 As lee.test, `n` counts all the units, also those without a neighbour (their lag is 0).  Fewer than 4 units, x or

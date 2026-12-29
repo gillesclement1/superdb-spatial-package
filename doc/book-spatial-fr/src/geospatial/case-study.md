@@ -106,4 +106,4 @@ compterait.
   [geo_buffer](../super-sql/multi-step/geo_buffer.md).
 - Le script qui produit la carte à partir des mêmes extraits : `scripts/maps/flood-schools.sh`.
 
-Suivant : l'[Extension SuperSQL](../super-sql/intro.md), ou la [Référence des fonctions](../super-sql/functions/intro.md).
+Suivant : le [Package SuperSQL](../super-sql/intro.md), ou la [Référence des fonctions](../super-sql/functions/intro.md).

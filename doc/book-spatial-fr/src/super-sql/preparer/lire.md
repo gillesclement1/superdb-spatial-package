@@ -1,6 +1,6 @@
 # Lire les données {#reading-data}
 
-Les entrées de cette section chargent des géométries dans SuperDB sous une forme que le reste de l'extension peut
+Les entrées de cette section chargent des géométries dans SuperDB sous une forme que le reste du package peut
 traiter : des valeurs GeoJSON, ou leur forme typée, en longitude et en latitude WGS 84 (voir [Types](../types.md) et
 [Requêtes sur les géométries typées](../typed-geometries.md)).
 

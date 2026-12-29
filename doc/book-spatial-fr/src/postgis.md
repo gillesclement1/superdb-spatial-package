@@ -1,6 +1,6 @@
 # Différences avec PostGIS {#differences-with-postgis}
 
-PostGIS constitue la référence du SQL spatial, et l'extension spatiale pour SuperDB reprend ses noms chaque fois
+PostGIS constitue la référence du SQL spatial, et le package spatial pour SuperDB reprend ses noms chaque fois
 que possible. Les différences tiennent au [modèle de données algébrique](adm.md) (dans le livre de SuperDB :
 [The Algebraic Data Model](https://superdb.org/adm.html)) et au moteur d'exécution vectorisée de SuperDB.
 
@@ -21,7 +21,7 @@ attendent la longitude et la latitude. D'autres projections sont envisagées et 
 ordre de priorité : voir [Projections prises en charge](super-sql/functions/st_transform.md#supported-projections).
 
 **De nombreuses opérations sont des opérateurs de flux, et non des fonctions scalaires.** PostGIS écrit
-`ST_Area(geom)` pour une valeur. L'extension emploie plutôt un opérateur comme
+`ST_Area(geom)` pour une valeur. Le package emploie plutôt un opérateur comme
 [`spatial.areas`](super-sql/operators/geo_area.md), qui transforme un flux de lignes `{pid, geometry}` en lignes
 `{pid, a}`. C'est un [opérateur](https://superdb.org/super-sql/declarations/operators.html) défini par
 l'utilisateur, qui prend place dans un [pipeline de traitement](https://superdb.org/super-sql/queries.html) SuperSQL à
@@ -57,7 +57,7 @@ radians.
 
 Dans PostGIS, `CREATE INDEX … USING GIST (geom)` construit un R-tree des rectangles englobants, et le planificateur
 de requêtes l'exploite automatiquement dès qu'une requête teste `ST_Intersects` ou `ST_Contains`. Les opérateurs de
-préparation de l'extension ([spatial.prepare](super-sql/operators/geo_prepare.md), `spatial.prepare_locate`, `spatial.prepare_area`,
+préparation du package ([spatial.prepare](super-sql/operators/geo_prepare.md), `spatial.prepare_locate`, `spatial.prepare_area`,
 `spatial.prepare_valid`) jouent le même rôle, selon un autre principe :
 - **une grille au lieu d'un arbre.** Les rectangles englobants, les arêtes et les bandes reçoivent des clés dans une
   grille à plusieurs niveaux. Les opérateurs trouvent les candidats par des jointures sur des clés égales, que SuperDB
@@ -108,7 +108,7 @@ de grille. [Joindre sur un prédicat spatial](joins.md) présente les mêmes req
 
 ## Correspondance {#correspondence}
 
-| PostGIS | Extension |
+| PostGIS | Package |
 |---|---|
 | `CREATE INDEX … USING GIST` | [spatial.prepare, spatial.prepare_locate, spatial.prepare_area, spatial.prepare_lines, spatial.prepare_valid](super-sql/operators/geo_prepare.md) |
 | `ST_Intersects`, `ST_Contains` (point, polygone), sur des couches entières | [spatial.locate](super-sql/operators/geo_locate.md) |
@@ -159,7 +159,7 @@ de grille. [Joindre sur un prédicat spatial](joins.md) présente les mêmes req
 
 ## Fonctionnalités non disponibles {#not-available}
 
-L'extension ne prend pas en charge d'autres projections que celles employées au Québec et les fuseaux UTM.
+Le package ne prend pas en charge d'autres projections que celles employées au Québec et les fuseaux UTM.
 `ST_Transform` prend en charge WGS 84, NAD83, NAD83(CSRS), Web Mercator, la conique conforme de Lambert du Québec, les
 fuseaux MTM 3 à 10 et les fuseaux UTM, sans changement de référentiel géodésique ; d'autres projections sont envisagées
 (voir [Projections prises en charge](super-sql/functions/st_transform.md#supported-projections)). L'entrée WKT et EWKT

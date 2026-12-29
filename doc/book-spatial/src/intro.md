@@ -2,7 +2,7 @@
 
 *Concepts, processing and analysis of geospatial data with SuperSQL*
 
-The SuperDB spatial extension adds the processing and analysis of geospatial
+The SuperDB spatial package adds the processing and analysis of geospatial
 data to [SuperSQL](https://superdb.org/super-sql/intro.html).  It lets
 developers work with locations, shapes, distances and geographic relationships
 using the same data model and query language they already use for other data.
@@ -16,7 +16,7 @@ This book introduces the geospatial ideas behind these operations and shows how
 to express them in SuperSQL.  No prior experience with geographic information
 systems (GIS), or with PostGIS, is required.
 
-This book documents the extension only.  For SuperDB itself, the `super`
+This book documents the package only.  For SuperDB itself, the `super`
 command, SuperSQL and its data formats, see the
 [SuperDB documentation](https://superdb.org/).
 
@@ -28,7 +28,7 @@ question to the entry that answers it.
 
 | Path | For | Read, in order |
 |---|---|---|
-| **A first query** | trying the extension in ten minutes | [Installation](getting-started/install.md), [Where Are You?](getting-started/where-are-you.md), [TL;DR](getting-started/tldr.md) |
+| **A first query** | trying the package in ten minutes | [Installation](getting-started/install.md), [Where Are You?](getting-started/where-are-you.md), [TL;DR](getting-started/tldr.md) |
 | **Spatial concepts** | developers new to spatial data | [Geospatial for SuperDB Developers](geospatial/intro.md), its ten pages from coordinates to the [case study](geospatial/case-study.md), then [Spatial Data in the Algebraic Data Model](adm.md) |
 | **Spatial data processing** | reading, checking, joining and building layers | [Queries](super-sql/queries.md) (on files or on a database), [Prepare and Build](super-sql/preparer/intro.md) with its [multi-step operations](super-sql/multi-step/intro.md), [Joining on a Spatial Predicate](joins.md), then [Query](super-sql/interroger/intro.md) |
 | **Spatial analytics** | readers who know the statistical methods | [Spatial Statistics](super-sql/statistiques/intro.md), [Spatial Weights](super-sql/statistiques/weights.md), then the family of the question; each page names its R equivalent |
@@ -47,7 +47,7 @@ can check a shape when it is stored, compute on it with fast native code (the
 GEOS library), and keep a tree of boxes beside the table so that a query on
 a region reads only the rows near it.
 
-The SuperDB extension adds no such column type to the engine, no native
+The SuperDB spatial package adds no such column type to the engine, no native
 function and no special index.  It works with three ideas instead, which the
 rest of the book follows:
 * **Geometry as data.**  A geometry is an ordinary SuperDB value: a GeoJSON
@@ -83,7 +83,7 @@ to the operators made for whole layers (see
 
 ## How It Works
 
-The extension is a library of SuperSQL
+The package is a library of SuperSQL
 [functions](https://superdb.org/super-sql/declarations/functions.html) and
 [operators](https://superdb.org/super-sql/declarations/operators.html),
 written entirely in SuperSQL, that a query loads with `import spatial` (version 3.0, a
@@ -119,7 +119,7 @@ compares with PostGIS, function by function, is in
 [Differences with PostGIS](postgis.md).
 
 >[!NOTE]
-> The extension is a working prototype.  It is not part of SuperDB, and its
+> The package is a working prototype.  It is not part of SuperDB, and its
 > names and signatures may still change.
 
 ## Future Directions

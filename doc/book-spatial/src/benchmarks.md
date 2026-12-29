@@ -5,12 +5,12 @@
 | **Last updated** | 2026-12-26 (end of cycle 11, the last campaign) |
 | **Measured** | SuperDB, DuckDB and PostGIS: 2026-12-26, **same day, same machine**, under a median load average of 6.1 (see [Method](#method)).  Statistics against R: 2026-12-22 |
 | **SuperDB** | Rust engine of [superdb/super](https://github.com/superdb/super) at commit [`4d8853bce`](https://github.com/superdb/super/commit/4d8853bce), with patches 1 to 52 of the public branch [`spatial-engine`](https://github.com/gillesclement1/super/tree/spatial-engine), commit [`ec3c2faca`](https://github.com/gillesclement1/super/commit/ec3c2faca) (see [Engine](#engine)) |
-| **Extension** | the library of `main` at commit [`2e42873`](https://github.com/gillesclement1/superdb-spatial-extension/commit/2e42873) |
+| **Package** | the library of `main` at commit [`2e42873`](https://github.com/gillesclement1/superdb-spatial-extension/commit/2e42873) |
 | **DuckDB** | 2.0.1 with the `spatial` extension, 14 threads |
 | **PostgreSQL** | 19.0 with PostGIS 3.7.0 (GEOS 3.15.1, PROJ 9.9.0), at most 2 parallel workers per query |
 | **Machine** | one laptop: Apple M4 Max, 14 cores, 36 GB, macOS |
 
-This page compares the extension with DuckDB and PostGIS, family by family, on the same data and with the same
+This page compares the package with DuckDB and PostGIS, family by family, on the same data and with the same
 answers.  It is written for the SuperDB team, who can see where the engine spends the time, and for users, who can
 see what the figures mean for the [Common uses](#impact-on-common-uses) of the book.  Its figures are those of
 cycle 11, the last campaign of engine and library work; the earlier campaigns are in the [log](#log).
@@ -116,7 +116,7 @@ and [spatial.intersection_area](super-sql/operators/geo_intersection_area.md) (w
 | **Memory** | 1.3 to 1.6 GB at the peak, against 0.2 to 0.3 GB. |
 | **Not compared** | `spatial.locate` (0.5 % of points placed otherwise on a boundary), `spatial.intersection_area` and `spatial.area_shares` (GEOS refuses an invalid polygon of the data in both systems), `spatial.length_in` (10 lengths of 34 508 differ). |
 | **Where the time goes** | A net advantage of SuperDB: the operators work on the tables of edges and bands that [spatial.prepare](super-sql/operators/geo_prepare.md) stores in the database.  The times include that preparation.  These operators stay on one thread: about the same time on 1, 2 and 14. |
-| **For the Common uses** | Relating two whole layers (which parks cross a county limit, which zones share a border) is where the extension is fastest, on the operations compared here (`spatial.relate`, `spatial.de9im_staged`); the areas of intersection are not compared.  Plan about 2 GB of memory for layers of a few thousand polygons. |
+| **For the Common uses** | Relating two whole layers (which parks cross a county limit, which zones share a border) is where the package is fastest, on the operations compared here (`spatial.relate`, `spatial.de9im_staged`); the areas of intersection are not compared.  Plan about 2 GB of memory for layers of a few thousand polygons. |
 
 ### Predicates
 
@@ -446,7 +446,7 @@ whole-file measure of GeoJSONSeq.
 | Load | shared with other work: the load average was recorded at each run; its median over the campaign was 6.1 (2.8 in cycle 9, 5.3 in cycle 10) |
 | SuperDB | `superdb/super` at `4d8853bce`, with patches 1 to 52 of the public branch [`spatial-engine`](https://github.com/gillesclement1/super/tree/spatial-engine) (commit [`ec3c2faca`](https://github.com/gillesclement1/super/commit/ec3c2faca)), built with `--release`: the fixes proposed in [#7876](https://github.com/superdb/super/pull/7876) and [#7891](https://github.com/superdb/super/pull/7891); the engine items of [#7879](https://github.com/superdb/super/issues/7879) (`pack` and `unpack`, `map` with arguments, `reduce`, `range`, `values` and `where` on several threads, zone-map pruning through user functions, generic array primitives, pruning of unused library declarations, a BSUP writer that encodes column frames on several threads); then 24, a function of one argument evaluated once per distinct value; 25, `search_sorted`; 26, a lambda of arithmetic evaluated in one pass; 27, a fix of the type checker; 28, scopes in the semantic pass; 29, `unnest` gives its values a slice of rows at a time; 30, type lookup under the read lock; 31, the values of a function's memo evaluated on several threads; 32, `unnest` slices only long outputs; 33, a recursive function is not spread for its memo; 34, a recursion is spread one piece per thread; 35, the optimizer no longer lifts a filter past a `values` that computes its field with a function, so that field is no longer computed twice; 36, a fused lambda can give an array of fixed length; 37, an index that is a literal is read once; 38, the chunks of `map`'s function are put back together without a builder; 39, a number cast to its own type is itself; 40, `sum` adds each run of a group in a local; 41, a fused lambda can give a record of fixed fields; 42, math functions read a vector of `float64` as a slice; 43, lint and formatting, no change in behaviour; 44, a fused lambda calls math functions (`sin`, `cos`, `atan2`, `pow`…) and compares a path with a string; 45, a fused lambda goes through records, arrays and a recursion bounded by a literal; 46, a fused conditional computes each costly branch on the elements that take it; 47, `[unnest e | sort this]` sorts each array as a vector; 48, a sort by one key of numbers sorts by the prefixes alone; 49, a recursive function is evaluated once per distinct integer; 50, tests only; 51, `values` and `where` on several threads merge the vectors of one type of a dynamic value; 52, the optimizer keeps a `values` that calls a function ahead of an aggregate.  Threads are set with the environment variable `SUPER_THREADS` (1, 2, or 0 for one per core). |
 | SuperDB threads | `SUPER_THREADS`: 1, 2 (the setting of a small production server), and 0, one per core (14) |
-| Extension | the library of `main` at [`2e42873`](https://github.com/gillesclement1/superdb-spatial-extension/commit/2e42873), the same throughout the campaign |
+| Package | the library of `main` at [`2e42873`](https://github.com/gillesclement1/superdb-spatial-extension/commit/2e42873), the same throughout the campaign |
 | DuckDB | CLI 2.0.1, official macOS arm64 build, `spatial` extension; default settings (14 threads, memory limit 80 %), plus `geometry_always_xy = true` |
 | PostGIS | PostgreSQL 19.0, PostGIS 3.7.0 (GEOS 3.15.1, PROJ 9.9.0), native arm64 image built as `postgis/postgis`, in a Docker container limited to 14 CPUs and 6 GB; the image's settings (`max_parallel_workers_per_gather` 2, `shared_buffers` 128 MB, `work_mem` 4 MB, `jit` off); GiST indexes on the layers of the joins and of the nearest neighbours |
 | Stored bounding box | not used |
@@ -456,7 +456,7 @@ whole-file measure of GeoJSONSeq.
 
 | | SuperDB | DuckDB | PostGIS |
 |---|---|---|---|
-| Operation | the function or operator of the extension | the equivalent `ST_*` function | the equivalent `ST_*` function |
+| Operation | the function or operator of the package | the equivalent `ST_*` function | the equivalent `ST_*` function |
 | Data | the layers below, typed, in BSUP files | the same layers, exported with native geometries, in tables | the same layers, in `geometry(4326)` tables, with `geography` copies |
 | Resources | 14 threads against DuckDB; 2 threads against PostGIS | 14 threads | at most 2 parallel workers and the leader process |
 | Time measured | the whole `super` process: start-up, parsing of the library, reading the BSUP input, the query, writing the BSUP output; for the operators that need a preparation (`spatial.relate`, `spatial.knn`…), the preparation too | the whole CLI process, start-up and `LOAD spatial` included (0.05 s), output written to Parquet | the statement alone (`\timing` of `COPY (query) TO` a binary file of the server): connection, start-up and a cold read of the disk excluded |

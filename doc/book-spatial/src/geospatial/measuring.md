@@ -4,7 +4,7 @@
 - *planar*: the coordinates are taken as x and y on a flat plane, and the usual geometry of the plane applies;
 - *geodesic*: the computation follows the curved surface of the ellipsoid (WGS 84, the previous page).
 
-The extension chooses from the coordinates themselves: longitude and latitude are measured geodesically, in
+The package chooses from the coordinates themselves: longitude and latitude are measured geodesically, in
 metres; projected coordinates, such as the metres of Québec Lambert, are measured in the plane (the rule, and its
 limit, are in the box [coordinate reference system](coordinates.md#which-system-is-a-geometry-in) of the
 previous page).
