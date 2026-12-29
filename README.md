@@ -1,6 +1,6 @@
-# SuperDB Spatial Extension
+# SuperDB Spatial Package
 
-A spatial extension for [SuperDB](https://superdb.org), written entirely in SuperSQL.
+Spatial packages for [SuperDB](https://superdb.org) (`spatial` and `postgis`), written entirely in SuperSQL.
 
 > **Prototype 3.0.**  The extension as two SuperSQL packages, `spatial` and `postgis`, loaded
 > with `import`.  It needs SuperDB with packages, from a pull request that is **not merged yet**

@@ -1,4 +1,4 @@
-# SuperDB Spatial Extension
+# SuperDB Spatial Package
 
 > A library of SuperSQL functions and operators that adds geometry to SuperDB:
 > geodesic measures on WGS 84, exact point in polygon, DE-9IM relations of

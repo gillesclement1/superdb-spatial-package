@@ -1,4 +1,4 @@
-# L'extension spatiale pour SuperDB {#introduction}
+# Le package spatial pour SuperDB {#introduction}
 
 *Concepts, traitement et analyse des données géospatiales avec SuperSQL*
 
