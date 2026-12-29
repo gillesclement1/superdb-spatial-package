@@ -17,7 +17,7 @@ Each entry sorts its items under the same headings, those that apply:
 
 ## 3.0.0 (prototype), 2026-12-29: two packages, `spatial` and `postgis`
 
-A prototype, on the branch `package`, for SuperDB with packages
+A prototype, in its own repository, superdb-spatial-package, for SuperDB with packages
 ([superdb/super#7807](https://github.com/superdb/super/pull/7807), not merged yet); `main` stays on 2.x.
 
 **Changed**

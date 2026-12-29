@@ -10,6 +10,6 @@ enable = true
 [output.html]
 additional-css = ["theme/benchmarks.css"]
 no-section-label = true
-git-repository-url = "https://github.com/gillesclement1/superdb-spatial-extension"
-edit-url-template = "https://github.com/gillesclement1/superdb-spatial-extension/edit/package/doc/book-spatial/{path}"
+git-repository-url = "https://github.com/gillesclement1/superdb-spatial-package"
+edit-url-template = "https://github.com/gillesclement1/superdb-spatial-package/edit/main/doc/book-spatial/{path}"
 

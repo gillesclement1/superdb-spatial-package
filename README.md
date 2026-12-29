@@ -2,12 +2,12 @@
 
 A spatial extension for [SuperDB](https://superdb.org), written entirely in SuperSQL.
 
-> **Branch `package`: prototype 3.0.**  The extension as two SuperSQL packages, `spatial` and `postgis`, loaded
+> **Prototype 3.0.**  The extension as two SuperSQL packages, `spatial` and `postgis`, loaded
 > with `import`.  It needs SuperDB with packages, from a pull request that is **not merged yet**
-> ([superdb/super#7807](https://github.com/superdb/super/pull/7807)).  The stable version, 2.x, is on `main`, and
-> its book is at [gillesclement1.github.io/superdb-spatial-extension](https://gillesclement1.github.io/superdb-spatial-extension/)
-> (also [in French](https://gillesclement1.github.io/superdb-spatial-extension/fr/)).  The book of this branch is
-> in `doc/book-spatial/` and `doc/book-spatial-fr/` (see [The book](#the-book-docbook-spatial) to build it).
+> ([superdb/super#7807](https://github.com/superdb/super/pull/7807)).  The stable version, 2.x, lives in
+> [superdb-spatial-extension](https://github.com/gillesclement1/superdb-spatial-extension); its book is at [gillesclement1.github.io/superdb-spatial-extension](https://gillesclement1.github.io/superdb-spatial-extension/)
+> (also [in French](https://gillesclement1.github.io/superdb-spatial-extension/fr/)).  The book of this repository is at
+> [gillesclement1.github.io/superdb-spatial-package](https://gillesclement1.github.io/superdb-spatial-package/) (sources in `doc/book-spatial/` and `doc/book-spatial-fr/`; see [The book](#the-book-docbook-spatial) to build it).
 
 The extension adds geometric operations comparable to part of PostGIS: geodesic areas and distances on the
 WGS 84 ellipsoid, exact point in polygon, relations and DE-9IM matrices of polygon layers, areas of intersection,
@@ -63,14 +63,14 @@ instead of bolting a geometry column type onto it:
    This build has `super get` and `import`, but its Go engine stops on the named geometry types and lacks the
    functions of the experimental Rust engine that the library needs: today it runs the package mechanics and a few
    functions only.  The whole library will run through `import` when SuperDB's Rust engine has imports.
-2. **Install the packages** from GitHub, `spatial` first (`postgis` imports it); `@package` names this branch:
+2. **Install the packages** from GitHub, `spatial` first (`postgis` imports it); without `@ref`, the default branch:
 
    ```sh
-   super get github.com/gillesclement1/superdb-spatial-extension@package
-   super get github.com/gillesclement1/superdb-spatial-extension/postgis@package
+   super get github.com/gillesclement1/superdb-spatial-package
+   super get github.com/gillesclement1/superdb-spatial-package/postgis
    ```
 
-   From a clone of this branch: `super get ./` and `super get ./postgis` (or `-link` to follow your changes).
+   From a clone of this repository: `super get ./` and `super get ./postgis` (or `-link` to follow your changes).
    Set `GITHUB_TOKEN` if GitHub refuses for its rate limit.
 3. **Import them** in a query:
 
@@ -177,7 +177,7 @@ super -j -c "values {a, b, geometry}" i.bsup
 ## The book (`doc/book-spatial/`)
 
 The user documentation, an [mdBook](https://rust-lang.github.io/mdBook/) with the structure of the
-SuperDB book (online: [gillesclement1.github.io/superdb-spatial-extension](https://gillesclement1.github.io/superdb-spatial-extension/)): the extension in the algebraic data model, differences with PostGIS, spatial joins, getting
+SuperDB book (online: [gillesclement1.github.io/superdb-spatial-package](https://gillesclement1.github.io/superdb-spatial-package/)): the extension in the algebraic data model, differences with PostGIS, spatial joins, getting
 started, and a page for every operator, function and multi-step operation. `src/lib/` and `src/scripts/` are
 copies of `lib/` and `scripts/` (the examples run there); keep them identical.
 
@@ -188,7 +188,7 @@ cd doc/book-spatial
 mdbook build      # or: mdbook serve, then http://localhost:3000
 ```
 
-The French version, `doc/book-spatial-fr/` (online under [`/fr/`](https://gillesclement1.github.io/superdb-spatial-extension/fr/)),
+The French version, `doc/book-spatial-fr/` (online under [`/fr/`](https://gillesclement1.github.io/superdb-spatial-package/fr/)),
 has the same pages under the same file names, so a link in the top bar of each page leads to its twin in the other
 language. Its maps, `lib/` and `scripts/` are those of the English book, copied before each build; its lexicon is
 `src/glossaire.md`. `partage.sh` then translates the text of the copied figures with `outils/svg_fr.py`, from the
@@ -205,7 +205,7 @@ mdbook build doc/book-spatial-fr
 ```
 
 Every example (`mdtest-command` blocks) is run and its output compared by the runner in `runner/`, which uses
-SuperDB's `mdtest` package and the `super` found first in the `PATH`.  The examples of this branch `import spatial`:
+SuperDB's `mdtest` package and the `super` found first in the `PATH`.  The examples of this book `import spatial`:
 put first in the `PATH` a `super` that has imports and the functions of the experimental engine.  Until one exists,
 they were checked on the experimental Rust engine through a wrapper named `super` that turns `import spatial` into
 `-I` of the scripts of `package.sup`, drops the prefix `spatial.` from the query, and names the library's types

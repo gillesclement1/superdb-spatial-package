@@ -10,7 +10,7 @@
   GeometryCollection: the kind in the type, float64 coordinates); every function takes either form, a geometry
   computed from an argument has its form, constructors (spatial.point, spatial.geomfromtext, ...) return the typed form, and
   spatial.untyped gives GeoJSON back.  Longitude/latitude in degrees, no SRID.
-- Version 3.0 (prototype, needs SuperDB with packages, superdb/super#7807): install with `super get github.com/gillesclement1/superdb-spatial-extension@package`, then `super -c "import spatial <query>"`; members are named `spatial.area`, `spatial.knn`, … (the `postgis` package keeps `st_*` names).
+- Version 3.0 (prototype, needs SuperDB with packages, superdb/super#7807): install with `super get github.com/gillesclement1/superdb-spatial-package`, then `super -c "import spatial <query>"`; members are named `spatial.area`, `spatial.knn`, … (the `postgis` package keeps `st_*` names).
 - More st_* functions (spatial.transform for Québec projections, spatial.geomfromtext, spatial.assvg, spatial.askml, spatial.asgml,
   spatial.geohash, spatial.closestpoint, spatial.lineinterpolatepoint, spatial.translate, spatial.clipbybox2d, ...) are in st-extra.spq,
   included with st.spq.

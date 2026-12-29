@@ -37,16 +37,16 @@ Put `./super` first in your `PATH`.  `super get -h` tells you that you have the 
 ## Installing the Packages
 
 `super get` installs a package from a directory of a GitHub repository at a branch, tag or commit.  The `spatial`
-package is at the root of the repository, the `postgis` package in its `postgis/` directory; `@package` names the
-branch of the prototype:
+package is at the root of the repository, the `postgis` package in its `postgis/` directory; without `@ref`, `super get`
+takes the default branch:
 
 ```sh
-super get github.com/gillesclement1/superdb-spatial-extension@package
-super get github.com/gillesclement1/superdb-spatial-extension/postgis@package
+super get github.com/gillesclement1/superdb-spatial-package
+super get github.com/gillesclement1/superdb-spatial-package/postgis
 ```
 ```
-spatial@3.0.0 installed from github.com/gillesclement1/superdb-spatial-extension@package
-postgis@3.0.0 installed from github.com/gillesclement1/superdb-spatial-extension/postgis@package
+spatial@3.0.0 installed from github.com/gillesclement1/superdb-spatial-package
+postgis@3.0.0 installed from github.com/gillesclement1/superdb-spatial-package/postgis
 ```
 
 Install `spatial` first: `postgis` imports it, and `super get` checks that the packages a package imports are
@@ -56,7 +56,7 @@ Notes:
 - `super get` reads GitHub through its REST API, without `git`.  It copies the whole directory, about 19 MB for
   `spatial` (the book and the test data come along).  If GitHub refuses for its rate limit, set `GITHUB_TOKEN` to a
   token of yours.
-- From a clone of the repository on the `package` branch, install the local directories instead (`super get ./`,
+- From a clone of the repository, install the local directories instead (`super get ./`,
   then `super get ./postgis`), or link them with `-link` so that a change takes effect without reinstalling.
 - Packages go to `~/.super/packages`, or to `$SUPER_HOME/packages`.
 
@@ -89,7 +89,7 @@ super -s -c "import postgis import spatial values round(postgis.st_area(spatial.
 ```
 
 An alias shortens the prefix (`import spatial as s` then `s.area(…)`); a path imports a package without installing
-it (`import "./superdb-spatial-extension"`).  [The Two Packages](packages.md) lists the members and the new name of
+it (`import "./superdb-spatial-package"`).  [The Two Packages](packages.md) lists the members and the new name of
 every 2.x name.
 
 A package has a scope of its own: your declarations do not reach the declarations of the package.  The rule of 2.x

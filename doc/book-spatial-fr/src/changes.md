@@ -19,7 +19,7 @@ Chaque entrée regroupe ses éléments sous les intertitres suivants, selon le c
 
 ## 3.0.0 (prototype), 2026-12-29 : deux packages, `spatial` et `postgis` {#300-prototype-2026-12-29-two-packages-spatial-and-postgis}
 
-Un prototype, sur la branche `package`, pour SuperDB avec les packages
+Un prototype, dans son propre dépôt, superdb-spatial-package, pour SuperDB avec les packages
 ([superdb/super#7807](https://github.com/superdb/super/pull/7807), pas encore fusionnée) ; `main` reste en 2.x.
 
 **Modifié**

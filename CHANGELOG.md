@@ -5,7 +5,7 @@ The [Changes](https://gillesclement1.github.io/superdb-spatial-extension/changes
 
 ## Version 3.0.0 (prototype), 2026-12-29: two SuperSQL packages, `spatial` and `postgis`
 
-A prototype on the branch `package`, for SuperDB with packages and imports
+A prototype in its own repository, superdb-spatial-package, for SuperDB with packages and imports
 ([superdb/super#7807](https://github.com/superdb/super/pull/7807), not merged yet); `main` stays on 2.x.
 
 - **The library is a package.**  `package.sup` at the root lists the 37 scripts of `lib/`; `super get` installs it

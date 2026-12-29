@@ -39,16 +39,16 @@ Placez `./super` en tête de votre `PATH`. Si `super get -h` répond, vous avez 
 ## Installer les packages {#installing-the-packages}
 
 `super get` installe un package à partir d'un dossier d'un dépôt GitHub, à une branche, une étiquette (*tag*) ou un
-commit. Le package `spatial` est à la racine du dépôt, le package `postgis` dans son dossier `postgis/` ; `@package`
-désigne la branche du prototype :
+commit. Le package `spatial` est à la racine du dépôt, le package `postgis` dans son dossier `postgis/` ; sans `@ref`,
+`super get` prend la branche par défaut :
 
 ```sh
-super get github.com/gillesclement1/superdb-spatial-extension@package
-super get github.com/gillesclement1/superdb-spatial-extension/postgis@package
+super get github.com/gillesclement1/superdb-spatial-package
+super get github.com/gillesclement1/superdb-spatial-package/postgis
 ```
 ```
-spatial@3.0.0 installed from github.com/gillesclement1/superdb-spatial-extension@package
-postgis@3.0.0 installed from github.com/gillesclement1/superdb-spatial-extension/postgis@package
+spatial@3.0.0 installed from github.com/gillesclement1/superdb-spatial-package
+postgis@3.0.0 installed from github.com/gillesclement1/superdb-spatial-package/postgis
 ```
 
 Installez `spatial` d'abord : `postgis` l'importe, et `super get` vérifie que les packages qu'importe un package sont
@@ -58,7 +58,7 @@ déjà installés. `super pkg list` énumère les packages installés ; `super 
 - `super get` lit GitHub par son API REST, sans `git`. Il copie le dossier entier, environ 19 Mo pour `spatial` (le
   livre et les données d'essai suivent). Si GitHub refuse la demande à cause de sa limite de débit, définissez
   `GITHUB_TOKEN` avec un jeton à vous.
-- Depuis un clone du dépôt sur la branche `package`, installez plutôt les dossiers locaux (`super get ./`, puis
+- Depuis un clone du dépôt, installez plutôt les dossiers locaux (`super get ./`, puis
   `super get ./postgis`), ou liez-les avec `-link` : une modification prend alors effet sans réinstallation.
 - Les packages vont dans `~/.super/packages`, ou dans `$SUPER_HOME/packages`.
 
@@ -91,7 +91,7 @@ super -s -c "import postgis import spatial values round(postgis.st_area(spatial.
 ```
 
 Un alias raccourcit le préfixe (`import spatial as s`, puis `s.area(…)`) ; un chemin importe un package sans
-l'installer (`import "./superdb-spatial-extension"`). La page [Les deux packages](packages.md) énumère les membres
+l'installer (`import "./superdb-spatial-package"`). La page [Les deux packages](packages.md) énumère les membres
 et donne le nouveau nom de chaque nom de la 2.x.
 
 Un package a sa propre portée : vos déclarations n'atteignent pas celles du package. La règle de la 2.x avec `-I`,
