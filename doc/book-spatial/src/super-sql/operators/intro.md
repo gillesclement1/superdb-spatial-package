@@ -34,6 +34,8 @@ limitations, related pages), as described in
 | [spatial.weights_*, spatial.spatial_lag](geo_weights.md) | none (R: `spdep::poly2nb`, `knn2nb`, `dnearneigh`, `nb2listw`, `lag.listw`) | spatial weights in a table, spatial lag |
 | [spatial.moran, spatial.lisa](geo_moran.md) | none (R: `spdep::moran.test`, `localmoran`) | global and local Moran's I |
 | [spatial.gi, spatial.gi_star](geo_gi.md) | none (R: `spdep::localG`) | hot spots |
+| [spatial.gi_star_perm](geo_gi_star_perm.md) | none (R: `spdep::localG_perm`) | hot spots, p-values by permutation |
+| [spatial.p_adjust](geo_p_adjust.md) | none (R: `p.adjust`) | p-values adjusted for multiple tests |
 | [spatial.eb_rate](geo_eb_rate.md) | none (R: `spdep::EBest`, `EBlocal`) | empirical Bayes rates |
 | [spatial.mean_center, spatial.std_distance, spatial.std_ellipse](geo_centrography.md) | `ST_Centroid` of a collection, unweighted (R: `aspace`) | centre, spread and direction of points |
 | [spatial.kde, spatial.kde_sum, spatial.kde_bandwidth](geo_kde.md) | none (R: `spatstat::density.ppp`) | kernel density |

@@ -135,7 +135,7 @@ Operators that relate layers (`spatial.locate`, `spatial.relate`, `spatial.de9im
 | `geo-geocode.spq` | Geocoding of Québec civic addresses against a local copy of the Référentiel québécois des adresses (MRNF, CC BY 4.0): normalization, matching, interpolation; with `scripts/geo-geocode.sh` | |
 | `geo-repair.spq` | Repair of polygons (`ST_MakeValid`): the rings as they are, for the overlay's even-odd rule (`scripts/geo-makevalid.sh`) | `geo-rel.spq`, `geo-types.spq`, `st-extra.spq` (and the overlay) |
 | `geo-scan.spq` | Rasterization by scanlines (`spatial.scan`) on square or hexagonal grids | `geo.spq` |
-| `geo-hex.spq` | Hexagon tessellation in Québec Lambert (`spatial.hex_bin`, `spatial.hex_cell`, `spatial.hex_center`, `spatial.hex_polygon`) | `geo-types.spq`, `st-extra.spq` |
+| `geo-hex.spq` | Hexagon tessellation in Québec Lambert (`spatial.hex_bin`, `spatial.hex_cell`, `spatial.hex_cell_xy`, `spatial.hex_center`, `spatial.hex_polygon`) and the weights of its hexagons up to K rings (`spatial.weights_hex`) | `geo-types.spq`, `st-extra.spq` |
 | `geo-knn.spq` | Nearest neighbours (`spatial.prepare_knn`, `spatial.knn`, `spatial.knn_others`) and clusters of density (`spatial.dbscan`, `spatial.cluster_within`) | `geo.spq` |
 | `geo-voronoi.spq` | Voronoi tessellation and Delaunay triangles (`spatial.voronoi`, `spatial.delaunay`) | `geo-knn.spq`, `geo-types.spq`, `geo.spq`, `st-extra.spq` |
 | `st.spq` | 53 `st_*` scalar functions with PostGIS names (lower case), measures in metres as with `geography` | `geo-rel.spq`, `geo-types.spq`, `geo.spq` |

@@ -70,8 +70,10 @@ données spatiales, la page du parcours qui en explique le principe.
 |---|---|---|
 | savoir si des valeurs semblables se regroupent dans l'espace | [spatial.moran, spatial.lisa](super-sql/operators/geo_moran.md), par permutation [spatial.moran_mc](super-sql/operators/geo_moran_mc.md), [spatial.geary](super-sql/operators/geo_geary.md) | [Autocorrélation spatiale](super-sql/statistiques/autocorrelation.md) |
 | choisir quelles zones sont voisines, et avec quel poids | [spatial.weights_*](super-sql/operators/geo_weights.md) | [Pondérations spatiales](super-sql/statistiques/weights.md) |
+| les voisins de chaque hexagone d'une grille, jusqu'à K anneaux | [spatial.weights_hex](super-sql/operators/geo_weights.md) | [Pondérations spatiales](super-sql/statistiques/weights.md) |
 | poser la même question pour une catégorie (défavorisé ou non) ou pour deux variables | [spatial.joincount](super-sql/operators/geo_joincount.md), [spatial.lee](super-sql/operators/geo_lee.md) | [Autocorrélation spatiale](super-sql/statistiques/autocorrelation.md) |
-| trouver des points chauds | [spatial.gi_star](super-sql/operators/geo_gi.md) | [Points chauds et taux](super-sql/statistiques/hotspots.md) |
+| trouver des points chauds | [spatial.gi_star](super-sql/operators/geo_gi.md), par permutation [spatial.gi_star_perm](super-sql/operators/geo_gi_star_perm.md) | [Points chauds et taux](super-sql/statistiques/hotspots.md) |
+| ne garder que les points qui restent quand des milliers d'unités sont testées | [spatial.p_adjust](super-sql/operators/geo_p_adjust.md) | [Points chauds et taux](super-sql/statistiques/hotspots.md) |
 | suivre l'évolution des points chauds d'une année à l'autre | [spatial.emerging_hotspots](super-sql/operators/geo_emerging_hotspots.md) | [Points chauds et taux](super-sql/statistiques/hotspots.md) |
 | comparer les taux de lieux peu peuplés | [spatial.eb_rate](super-sql/operators/geo_eb_rate.md) | [Points chauds et taux](super-sql/statistiques/hotspots.md) |
 | cartographier la densité des points | [spatial.kde](super-sql/operators/geo_kde.md) | [Semis de points](super-sql/statistiques/points.md) |

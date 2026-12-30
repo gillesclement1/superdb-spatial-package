@@ -19,8 +19,8 @@ lignes d'une base de données.
 > [!NOTE]
 > **Sous `super db` seulement.** Les voisins d'une couche sont préparés une seule fois, sous forme de table,
 > puis lus par chaque statistique. Les opérateurs qui reçoivent un jeu de pondérations (spatial.spatial_lag, spatial.moran,
-> spatial.lisa, spatial.moran_mc, spatial.lisa_perm, spatial.geary, spatial.joincount, spatial.lee, spatial.gi, spatial.gi_star, spatial.eb_rate,
-> spatial.emerging_hotspots), [spatial.weights_knn et spatial.weights_dist](../operators/geo_weights.md) et
+> spatial.lisa, spatial.moran_mc, spatial.lisa_perm, spatial.geary, spatial.joincount, spatial.lee, spatial.gi, spatial.gi_star, spatial.gi_star_perm,
+> spatial.eb_rate, spatial.emerging_hotspots), [spatial.weights_knn et spatial.weights_dist](../operators/geo_weights.md) et
 > [spatial.kde](../operators/geo_kde.md) lisent des tables de la base de données (geo_weights, geo_knn_points,
 > geo_knn_counts). Ils s'exécutent donc sous `super db` ; sous `super -c`, la requête s'interrompt sur une erreur (voir
 > [Requêtes sur des fichiers, requêtes sur une base de données](../queries.md#queries-on-files-queries-on-a-database)).

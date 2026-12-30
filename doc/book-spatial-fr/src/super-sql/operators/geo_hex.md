@@ -19,6 +19,7 @@ sortie: {s: float64, id: string, c: int64, r: int64, n: int64,
 | Fonction | Renvoie |
 |---|---|
 | `spatial.hex_cell(lon, lat, s)` | `{s, id, c, r}` : l'hexagone d'un point |
+| `spatial.hex_cell_xy(x, y, s)` | `{s, id, c, r}` : l'hexagone d'un point déjà en mètres du Lambert du Québec |
 | `spatial.hex_center(c, r, s)` | `[lon, lat]` : le centre d'un hexagone |
 | `spatial.hex_polygon(c, r, s)` | le contour d'un hexagone, un Polygon (typé) en longitude et en latitude |
 
@@ -44,12 +45,19 @@ impaires sont décalées d'une demi-colonne. L'hexagone de la colonne `c` et de 
 impaire ? a√3/2 : 0) ; 1,5 a r), en mètres de la projection, et pour `id` la chaîne `"c_r"`. Chaque point est attribué à
 l'hexagone dont le centre est le plus proche, c'est-à-dire celui qui le contient.
 
+`spatial.hex_cell_xy(x, y, s)` est `spatial.hex_cell` pour des coordonnées déjà en Lambert du Québec (EPSG:32198, en
+mètres), comme celles d'un matriciel reprojeté dans ce système ou celles de [spatial.transform](../functions/st_transform.md) :
+aucune projection, le même hexagone.
+
 `spatial.hex_bin` dénombre les points de chaque hexagone. Pour compter par catégorie ou additionner une valeur, appelez
 plutôt `spatial.hex_cell`, puis agrégez :
 
 ```
 values {h:spatial.hex_cell(lon, lat, 1), categorie} | aggregate n:=count() by c:=h.c, r:=h.r, categorie
 ```
+
+Les voisins de chaque hexagone jusqu'à K anneaux, pour la statistique spatiale, se déduisent de `c` et de `r` seulement :
+voyez [spatial.weights_hex](geo_weights.md).
 
 Les hexagones ne sont qu'un pavage parmi d'autres. [spatial.scan](geo_scan.md) renvoie les cellules d'une grille carrée
 ou hexagonale situées dans des polygones (conversion en mode matriciel), et [spatial.voronoi](geo_voronoi.md) construit
@@ -128,6 +136,19 @@ super -s -c "import spatial
 
 On obtient 1,003, et non 1 : à 46,8° N, entre les parallèles standards, le facteur d'échelle de la projection vaut
 0,9985. Un hexagone y couvre donc une superficie au sol supérieure de 0,3 %.
+
+---
+
+L'hexagone du Château Frontenac à partir de ses coordonnées en Lambert (celles de
+`spatial.transform(spatial.point(-71.2056, 46.8118), 4326, 32198)`), le même qu'à partir de sa longitude et de sa
+latitude plus haut :
+
+```mdtest-command dir=lib
+super -s -c "import spatial values spatial.hex_cell_xy(-206126.47, 316820.53, 1)"
+```
+```mdtest-output
+{s:1.,id:"-192_340",c:-192,r:340}
+```
 
 ## Usages courants {#common-uses}
 

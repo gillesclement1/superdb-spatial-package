@@ -3,6 +3,40 @@
 The details of each version of the extension: what changed, how it was measured and checked, and the limits.
 The [Changes](https://gillesclement1.github.io/superdb-spatial-extension/changes.html) page of the book gives the summary.
 
+## Version 3.1.0 (prototype), 2026-12-29: hot spots on a grid of hexagons
+
+Four members for the chain that maps hot spots of rare events on the hexagons of `geo-hex.spq`: count, weights by
+rings, G*i by permutation, p-values adjusted for the number of hexagons.
+
+- **`spatial.gi_star_perm W, NSIM, SEED`** (`geo-perm.spq`): G*i as `spatial.gi_star` (the unit counts, with the
+  weight of its pair `(i, i)`, 1 without one), and its distribution under conditional permutation, as spdep's
+  `localG_perm` on `include.self` weights: the unit keeps its value, its other neighbours are drawn with replacement
+  from the other units, by the generator of `spatial.lisa_perm` (same seed, same p-values).  Columns `g`, `e_g`,
+  `var_g`, `z`, `p`, `p_sim`, `p_folded`, `skewness`, `kurtosis`, as the `internals` of `localG_perm`.  An island (no
+  neighbour but itself) has `g` only; values all equal or summing to 0, fewer than 3 units, more than 500,000,000
+  draws: one error.  9,400 hexagons of 1 km², 2 rings, 999 permutations: 12 s, 160 MB.
+- **`spatial.p_adjust METHOD`** (`geo-perm.spq`): rows `{p, ...}` get `p_adj`, R's `p.adjust` for `"BH"` (or
+  `"fdr"`) and `"holm"`; a null `p` stays null and does not count; a `p` out of [0, 1], not a number or missing: an
+  error row.  The running minimum and maximum are computed by doubling over the sorted array: 600,000 p-values in
+  0.8 s, 310 MB; at most 1,048,576.
+- **`spatial.weights_hex W, K`** (`geo-hex.spq`): rows `{id, c, r}` of one size get their neighbours within K rings
+  (1 to 50), weights 1, from axial coordinates (`q = c - (r - r mod 2) / 2`), without geometry: 6 at K 1, 18 at K 2
+  (7 and 19 with the hexagon, which `spatial.gi_star` adds).  Two rows for the same hexagon: an error row.
+- **`spatial.hex_cell_xy(x, y, s)`** (`geo-hex.spq`): the internal `_hex_cell_xy` made public, for coordinates already
+  in Québec Lambert.
+- **Checks** (`validation/hotspots/validate.sh`, 10 s, through `import`): `hex_cell_xy` against the nearest centre
+  (3,000 points, three sizes) and against `hex_cell` of the same points (9,700); `weights_hex` at K 1 to 4 against
+  the distances between centres (25,710 pairs, on a grid with holes and on scattered hexagons), and at K 1 against
+  `weights_contig` on `hex_polygon`; `p_adjust` against R's `p.adjust` on 3,530 p-values (ties, nulls, 0, 1,
+  subnormals), every value equal to the bit; `gi_star_perm` against R applying `localG_perm`'s statistic to the
+  package's draws (4,428 values, largest relative gap 1.7e-12), and against spdep's `localG_perm` with R's generator
+  on binary weights (324 units, within 3.0 sd); edge cases and repeatability.  `reference.R` writes the values of R
+  (spdep 1.4-3).
+- **Limits.**  The Monte Carlo test leaves out the row-standardised weights: with weights 1/19, sums of the same
+  values in another order differ in the last bits, and spdep, which compares exactly, splits such ties by chance (up
+  to 8 sd on `p_folded`); the exact test covers them.  On the Go engine of the pull request, `hex_cell_xy`,
+  `weights_hex` and `p_adjust` run through `import`; `gi_star_perm`, like every statistic, needs the Rust engine.
+
 ## Version 3.0.0 (prototype), 2026-12-29: two SuperSQL packages, `spatial` and `postgis`
 
 A prototype in its own repository, superdb-spatial-package, for SuperDB with packages and imports

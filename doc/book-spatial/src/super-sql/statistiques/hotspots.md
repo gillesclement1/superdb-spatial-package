@@ -12,5 +12,7 @@ smaller its population.  Neither says why values are high.
 | Entry | Kind | What it answers | R |
 |---|---|---|---|
 | [spatial.gi, spatial.gi_star](../operators/geo_gi.md) | operators | hot spots and cold spots | `spdep::localG` |
+| [spatial.gi_star_perm](../operators/geo_gi_star_perm.md) | operator | the same, with p-values from permutations, for rare or skewed counts | `spdep::localG_perm` |
+| [spatial.p_adjust](../operators/geo_p_adjust.md) | operator | which spots remain once the number of units tested is taken into account | `p.adjust` |
 | [spatial.emerging_hotspots](../operators/geo_emerging_hotspots.md) | operator | hot and cold spots over time, and their trend | `sfdep::emerging_hotspot_analysis` |
 | [spatial.eb_rate](../operators/geo_eb_rate.md) | operator | rates of small populations, smoothed | `spdep::EBest`, `EBlocal` |

@@ -8,11 +8,19 @@
 -- A point goes to the hexagon whose centre is nearest (the hexagon it lies in).
 --
 --   hex_cell(lon, lat, s)     -> {s, id, c, r}: the hexagon of a point; id "c_r"
+--   hex_cell_xy(x, y, s)      -> {s, id, c, r}: the same for a point already in Lambert metres (x, y), as
+--                                 transform gives them (EPSG:32198): no projection
 --   hex_center(c, r, s)       -> [lon, lat]: its centre
 --   hex_polygon(c, r, s)      -> Polygon (typed, built from numbers: _gt_build): its outline (vertices projected
 --                                 back to longitude/latitude)
 --   op hex_bin s              points {lon, lat} -> {s, id, c, r, n, lon, lat, geometry}: one row per hexagon
 --                                 that holds points, n the points, lon/lat its centre
+--   op weights_hex W, K       hexagons {id, c, r} of one size -> {wid, i, j, w:1.}: the spatial weights W of the
+--                                 hexagons, j a neighbour of i when it lies within K rings of i (6 hexagons at
+--                                 K 1, 18 at K 2, 3 K (K + 1) in all; fewer at the edge of the rows given); i itself
+--                                 is not its own neighbour (gi_star adds it: 7 and 19).  Computed from c and r alone,
+--                                 without geometry: in axial coordinates q = c - (r - r mod 2) / 2, the hexagons
+--                                 (q + dq, r + dr) with max(|dq|, |dr|, |dq + dr|) from 1 to K.  K from 1 to 50.
 --
 -- PostGIS: ST_HexagonGrid and ST_Hexagon, with a join and count(*) for the binning.
 
@@ -34,6 +42,7 @@ fn _hex_cx(c, r, a): ( c * a * sqrt(3.0) + (_hex_odd(r) ? a * sqrt(3.0) / 2.0 : 
 fn hex_cell(lon, lat, s): ( _hex_cell_xy(_st_lccf(lon::float64, lat::float64), s::float64) )
 fn _hex_cell_xy(p, s): ( _hex_cell_k(_hex_pick(p[0], p[1], _hex_side(s), floor(p[1] / (1.5 * _hex_side(s)))::int64), s) )
 fn _hex_cell_k(k, s): ( {s, id:f"{k.c}_{k.r}", c:k.c, r:k.r} )
+fn hex_cell_xy(x, y, s): ( _hex_cell_xy([x::float64, y::float64], s::float64) )
 
 fn hex_center(c, r, s): ( _st_lcci(_hex_cx(c, r, _hex_side(s::float64)), 1.5 * _hex_side(s::float64) * r) )
 
@@ -52,3 +61,42 @@ op hex_bin s: (
   | values {s:s::float64, id:f"{c}_{r}", c, r, n, ll:hex_center(c, r, s)}
   | values {s, id, c, r, n, lon:ll[0], lat:ll[1], geometry:hex_polygon(c, r, s)}
 )
+
+-- ---------------------------------------------------------------- weights of the grid
+
+op weights_hex W, K: (
+  values id is null ? error({message:"spatial.weights_hex: null id", on:this})
+    : not _hex_int(c) or not _hex_int(r) ? error({message:"spatial.weights_hex: c and r must be integers (spatial.hex_cell)", on:this})
+    : {id, c:c::int64, r:r::int64}
+  | fork
+    ( where is_error(this) )
+    -- K checked once: one error, not one per hexagon
+    ( where not is_error(this) | head 1 | values _hex_ks(K) | where is_error(this) )
+    -- a hexagon given twice
+    ( where not is_error(this) | aggregate n:=count() by c, r | where n > 1
+      | values error({message:"spatial.weights_hex: two rows for the same hexagon (c, r)", on:{c, r, n}}) )
+    ( where not is_error(this) and not is_error(_hex_ks(K))
+      | fork
+        ( values {key:f"{c}_{r}", j:id} )
+        ( unnest o:=_hex_ks(K) with id, c, r | values {key:_hex_nkey(c, r, o), i:id} )
+      | join as {H, N} on H.key = N.key
+      | values {wid:W, i:N.i, j:H.j, w:1.0} )
+  -- one output, in order (a join may follow: after a fork, only a blocking operator such as sort lets it)
+  | sort i, j
+)
+fn _hex_int(hiv): (
+  kind(hiv) == "primitive"
+    and (typeof(hiv) == <int64> or typeof(hiv) == <int32> or typeof(hiv) == <uint64> or typeof(hiv) == <uint32>
+         or typeof(hiv) == <int16> or typeof(hiv) == <uint16> or typeof(hiv) == <int8> or typeof(hiv) == <uint8>)
+)
+-- the offsets [{dq, dr}] of the rings 1 to K, in axial coordinates
+fn _hex_ks(hkk): (
+  not _hex_int(hkk) or hkk < 1 or hkk > 50
+    ? error({message:"spatial.weights_hex: K must be an integer from 1 to 50", on:hkk})
+    : [unnest [{k:hkk::int64}] | unnest a:=_st_range(2 * k + 1) with k | unnest b:=_st_range(2 * k + 1) with k, a
+       | where not (a == k and b == k) and abs(a + b - 2 * k) <= k
+       | values {dq:a - k, dr:b - k}]
+)
+-- the key "c_r" of the hexagon at the offset o of (c, r): offset coordinates (odd rows shifted) to axial and back
+fn _hex_nkey(hnc, hnr, hno): ( _hex_nkey2(hnc - (hnr - (_hex_odd(hnr) ? 1 : 0)) / 2 + hno.dq, hnr + hno.dr) )
+fn _hex_nkey2(hnq, hnr2): ( f"{hnq + (hnr2 - (_hex_odd(hnr2) ? 1 : 0)) / 2}_{hnr2}" )

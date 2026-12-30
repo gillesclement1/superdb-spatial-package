@@ -32,6 +32,8 @@ tableau.
 | [spatial.weights_*, spatial.spatial_lag](geo_weights.md) | aucun (R : `spdep::poly2nb`, `knn2nb`, `dnearneigh`, `nb2listw`, `lag.listw`) | pondérations spatiales dans une table, décalage spatial |
 | [spatial.moran, spatial.lisa](geo_moran.md) | aucun (R : `spdep::moran.test`, `localmoran`) | I de Moran global et local |
 | [spatial.gi, spatial.gi_star](geo_gi.md) | aucun (R : `spdep::localG`) | points chauds |
+| [spatial.gi_star_perm](geo_gi_star_perm.md) | aucun (R : `spdep::localG_perm`) | points chauds, valeurs p par permutation |
+| [spatial.p_adjust](geo_p_adjust.md) | aucun (R : `p.adjust`) | valeurs p ajustées pour des tests multiples |
 | [spatial.eb_rate](geo_eb_rate.md) | aucun (R : `spdep::EBest`, `EBlocal`) | taux bayésiens empiriques |
 | [spatial.mean_center, spatial.std_distance, spatial.std_ellipse](geo_centrography.md) | `ST_Centroid` d'une collection, sans pondération (R : `aspace`) | centre, dispersion et orientation de points |
 | [spatial.kde, spatial.kde_sum, spatial.kde_bandwidth](geo_kde.md) | aucun (R : `spatstat::density.ppp`) | densité par noyau |

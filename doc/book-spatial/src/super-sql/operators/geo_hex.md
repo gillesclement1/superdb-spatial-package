@@ -18,6 +18,7 @@ output: {s: float64, id: string, c: int64, r: int64, n: int64,
 | Function | Returns |
 |---|---|
 | `spatial.hex_cell(lon, lat, s)` | `{s, id, c, r}`: the hexagon of a point |
+| `spatial.hex_cell_xy(x, y, s)` | `{s, id, c, r}`: the hexagon of a point already in Québec Lambert metres |
 | `spatial.hex_center(c, r, s)` | `[lon, lat]`: the centre of a hexagon |
 | `spatial.hex_polygon(c, r, s)` | the outline of a hexagon, a Polygon (typed) in longitude and latitude |
 
@@ -38,12 +39,19 @@ With side a = √(2 s / 3√3), columns are a√3 apart and rows 1.5 a apart, od
 hexagon of column `c` and row `r` has its centre at (c a√3 + (r odd ? a√3/2 : 0), 1.5 a r) in Lambert metres; `id` is
 `"c_r"`.  A point goes to the hexagon whose centre is nearest: the hexagon it lies in.
 
+`spatial.hex_cell_xy(x, y, s)` is `spatial.hex_cell` for coordinates already in Québec Lambert (EPSG:32198, metres),
+such as those of a raster warped to that projection or of [spatial.transform](../functions/st_transform.md): no
+projection, the same hexagon.
+
 `spatial.hex_bin` counts the points of each hexagon.  To count by category, or to sum a value, use `spatial.hex_cell` and
 aggregate:
 
 ```
 values {h:spatial.hex_cell(lon, lat, 1), categorie} | aggregate n:=count() by c:=h.c, r:=h.r, categorie
 ```
+
+The neighbours of each hexagon up to K rings, for the spatial statistics, follow from `c` and `r` alone:
+[spatial.weights_hex](geo_weights.md).
 
 Hexagons are one tessellation among others: [spatial.scan](geo_scan.md) gives the cells of a square or hexagonal grid
 that lie in polygons (rasterization), and [spatial.voronoi](geo_voronoi.md) the Voronoi cells and Delaunay triangles of points.
@@ -120,6 +128,18 @@ super -s -c "import spatial
 
 1.003, not 1: at 46.8° N, between the standard parallels, the Lambert scale is 0.9985, so a hexagon covers 0.3 %
 more ground.
+
+---
+
+The hexagon of the Château Frontenac from its Lambert coordinates (those of `spatial.transform(spatial.point(-71.2056,
+46.8118), 4326, 32198)`), the same as from its longitude and latitude above:
+
+```mdtest-command dir=lib
+super -s -c "import spatial values spatial.hex_cell_xy(-206126.47, 316820.53, 1)"
+```
+```mdtest-output
+{s:1.,id:"-192_340",c:-192,r:340}
+```
 
 ## Common uses
 

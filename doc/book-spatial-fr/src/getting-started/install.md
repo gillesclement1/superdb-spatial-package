@@ -47,7 +47,7 @@ super get github.com/gillesclement1/superdb-spatial-package
 super get github.com/gillesclement1/superdb-spatial-package/postgis
 ```
 ```
-spatial@3.0.0 installed from github.com/gillesclement1/superdb-spatial-package
+spatial@3.1.0 installed from github.com/gillesclement1/superdb-spatial-package
 postgis@3.0.0 installed from github.com/gillesclement1/superdb-spatial-package/postgis
 ```
 

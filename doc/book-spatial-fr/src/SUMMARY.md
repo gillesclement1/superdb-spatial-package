@@ -101,6 +101,8 @@
         - [spatial.lee](super-sql/operators/geo_lee.md)
     - [Points chauds et taux](super-sql/statistiques/hotspots.md)
         - [spatial.gi, spatial.gi_star](super-sql/operators/geo_gi.md)
+        - [spatial.gi_star_perm](super-sql/operators/geo_gi_star_perm.md)
+        - [spatial.p_adjust](super-sql/operators/geo_p_adjust.md)
         - [spatial.emerging_hotspots](super-sql/operators/geo_emerging_hotspots.md)
         - [spatial.eb_rate](super-sql/operators/geo_eb_rate.md)
     - [Semis de points](super-sql/statistiques/points.md)

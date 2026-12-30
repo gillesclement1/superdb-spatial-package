@@ -64,6 +64,9 @@ echo ok
 step "statistics, run after run"
 sh validation/geostat/determinism.sh "$X" > "$X/det.log" 2>&1 || { echo; cat "$X/det.log"; exit 1; }
 echo ok
+step "hexagons, G*i by permutation"
+sh validation/hotspots/validate.sh > "$X/hot.log" 2>&1 || { echo; cat "$X/hot.log"; exit 1; }
+echo ok
 step "concave hulls vs GEOS"
 python3 -I validation/concave/clouds.py 7 > "$X/c.jsonl"
 sh validation/concave/validate.sh "$X/c.jsonl" "$X/cc" 0.2 > "$X/cc.log" 2>&1 || { echo; tail -20 "$X/cc.log"; exit 1; }

@@ -1,6 +1,7 @@
 -- Permutation tests of spatial autocorrelation (after geo.spq, geo-knn.spq, geo-stats.spq and geo-points.spq, for
--- the generator): Moran's I against NSIM random permutations of the values (spdep::moran.mc), local Moran against
--- conditional permutations (spdep::localmoran_perm).
+-- the generator): Moran's I against NSIM random permutations of the values (spdep::moran.mc), local Moran and
+-- Getis-Ord G*i against conditional permutations (spdep::localmoran_perm, localG_perm); and the adjustment of
+-- p-values for multiple tests (stats::p.adjust).
 --
 -- The permutations come from the generator of generatepoints (L'Ecuyer 1988, one stream per seed, by jumping
 -- ahead), not from SuperDB's random(): the same SEED gives the same permutations and the same p-values, on every
@@ -12,6 +13,15 @@
 --   op lisa_perm W, NSIM, SEED    rows {id, v} -> {id, v, ii, e_ii, var_ii, z, p, p_sim, p_folded, skewness,
 --                                     kurtosis, quadrant}: local Moran with its moments from NSIM conditional
 --                                     permutations (localmoran_perm, its defaults: draws with replacement)
+--   op gi_star_perm W, NSIM, SEED rows {id, v} -> {id, v, g, e_g, var_g, z, p, p_sim, p_folded, skewness,
+--                                     kurtosis}: G*i (as gi_star: the unit counts, with the weight of its pair
+--                                     (i, i), 1 without one) with its moments from NSIM conditional permutations
+--                                     (localG_perm on include.self weights, its defaults: the unit's own value
+--                                     stays, the others are drawn with replacement)
+--   op p_adjust METHOD            rows {p, ...} -> the same rows, in their order, with p_adj: the p-values adjusted
+--                                     for multiple tests (stats::p.adjust), METHOD "BH" (Benjamini-Hochberg, the
+--                                     false discovery rate; "fdr" too) or "holm" (the family-wise error rate);
+--                                     a null p gives a null p_adj and does not count among the tests
 -- Draw d of the stream of SEED is u_d = _gn_u(_gn_stream(SEED), d).  The units are numbered k = 0 .. n - 1 in the
 -- order of id.
 --   moran_mc: permutation p (0 .. NSIM - 1) sorts the units by u_(p n + k), then by k; the unit in place r
@@ -19,7 +29,8 @@
 --   lisa_perm: simulation p of unit k draws its C_k neighbour values (C_k its number of neighbours, in the order
 --   of j) from the n - 1 other units, with replacement: slot s takes the other unit floor(u_d (n - 1)) (counting
 --   past k), d = (k NSIM + p) Cmax + s, Cmax the largest C_k.
--- NSIM is at most 9,999; the work grows as n × NSIM (moran_mc) and n × NSIM × Cmax (lisa_perm).
+--   gi_star_perm: the same draws, C_k the neighbours other than the unit itself; the unit keeps its value.
+-- NSIM is at most 9,999; the work grows as n × NSIM (moran_mc) and n × NSIM × Cmax (lisa_perm, gi_star_perm).
 
 -- ---------------------------------------------------------------- draws in bulk
 --
@@ -238,4 +249,151 @@ fn _gp_lp4(lp4r, lp4a, lp4b, lp4n, lp4v, lp4rank): (
 fn _gp_lp_island(lpir): (
   {id:lpir.id, v:lpir.v, ii:lpir.ii, e_ii:null, var_ii:null, z:null, p:null, p_sim:null, p_folded:null, skewness:null,
    kurtosis:null, quadrant:lpir.quadrant}
+)
+
+-- ---------------------------------------------------------------- G*i by conditional permutation
+
+op gi_star_perm W, NSIM, SEED: (
+  _gs_values "spatial.gi_star_perm"
+  | fork
+    ( where is_error(this) )
+    ( where not is_error(this)
+      | _gs_moments
+      | fork
+        ( where zz <= 1e-20 * v2 | head 1 | values error({message:"spatial.gi_star_perm: all the values are equal (variance 0)", on:n}) )
+        ( where zz > 1e-20 * v2 )
+      | fork
+        ( where is_error(this) )
+        ( where not is_error(this)
+      | sort id
+      | count {r:this, k}
+      | values {id:r.id, v:r.v, k:k - 1}
+      | fork
+        ( pass )
+        -- each unit's weights: the other units' in the order of their k, and its own (1 without a pair (i, i))
+        ( _gs_pairs W
+          | sort this
+          | aggregate ws:=collect({k:rj.k, w, s:i == j}), _a1:=collect(w), _a2:=collect(w * w) by i
+          | values {i, ws, sub:_gs_wsub(_gs_fsum(_a1), _gs_fsum(_a2))}
+          | values {i, wo:[unnest ws | where not s | sort k | values {k, w}], wii:[unnest ws | where s | values w], sub} )
+      | left join as {X, N} on X.id = N.i
+      | values {...X, wo:coalesce(ok(N.wo), []), wii:coalesce(ok(N.wii), []), sub:coalesce(ok(N.sub), false)}
+      | values {id, v, k, ws:[unnest wo | values w], ks:[unnest wo | values k], wii:len(wii) == 0 ? 1.0 : _gs_fsum(wii), sub}
+      | fork
+        ( values {c:0, r:this} )
+        ( sort this | aggregate zs:=collect({k, v}), cmax:=max(len(ws)), n:=count() | values {zs, cmax, n}
+          | values _gp_gs_g([unnest zs | sort k | values v], cmax, n, NSIM, SEED) )
+      | join as {X, G} on X.c = G.c
+      -- invalid parameters: one error, not one per unit
+      | where not (is_error(G.g) and X.r.k > 0)
+      | values is_error(G.g) ? G.g : {...X.r, g:G.g, sk:_gp_block(G.g.st, X.r.k * G.g.nsim * G.g.cmax)}
+      | fork
+        ( where is_error(this) )
+        ( where not is_error(this) and len(ws) == 0 | values _gp_gs_island(this) )
+        ( where not is_error(this) and len(ws) > 0 and sub
+          | values error({message:"spatial.gi_star_perm: weights so small that their squares are subnormal (the sum of the squares is below 2.2e-308): the variance has no digits left", on:id}) )
+        ( where not is_error(this) and len(ws) > 0 and not sub
+          | values _gp_gs_1(this, (wii * v + _gp_gs_lag(ws, ks, g.zs)) / g.xs) ) ) )
+  -- one output, in order (a join may follow: after a fork, only a blocking operator such as sort lets it)
+  | sort id
+)
+-- the shared part: the values in the order of k, their sum, Cmax, the powers of the generator
+fn _gp_gs_g(gsgzs, gsgcmax, gsgn, gsgnsim, gsgseed): (
+  {c:0, g:not _gp_int(gsgnsim) or gsgnsim < 1 or gsgnsim > 9999
+            ? error({message:"spatial.gi_star_perm: NSIM must be an integer between 1 and 9999", on:gsgnsim})
+          : not _gp_int(gsgseed) or gsgseed < 1 ? error({message:"spatial.gi_star_perm: the seed must be an integer >= 1", on:gsgseed})
+          : gsgn < 3 ? error({message:"spatial.gi_star_perm: fewer than 3 units", on:gsgn})
+          : gsgn * gsgnsim * greatest(gsgcmax, 1) > 500000000
+            ? error({message:"spatial.gi_star_perm: more than 500,000,000 draws (units × NSIM × the largest number of neighbours; about 7 million a second): lower NSIM", on:{n:gsgn, nsim:gsgnsim, cmax:gsgcmax}})
+          : _gp_gs_g2({zs:gsgzs, xs:_gs_fsum(gsgzs), n:gsgn, cmax:greatest(gsgcmax, 1), nsim:gsgnsim, seed:gsgseed})}
+)
+fn _gp_gs_g2(gsg2): (
+  not (gsg2.xs != 0.0) ? error({message:"spatial.gi_star_perm: the values sum to 0 (G*i is a share of their sum: not defined)", on:gsg2.n})
+    : {...gsg2, st:_gn_stream(gsg2.seed), pw:_gp_pows(gsg2.cmax), bp:_gp_bpows(gsg2.cmax, gsg2.nsim)}
+)
+-- Σ_s w_s x_(k_s): the observed lag of the other neighbours, in the order of the simulations
+fn _gp_gs_lag(gslws, gslks, gslzs): ( _gp_gs_lagr(gslws, gslks, gslzs, 0, 0.0) )
+fn _gp_gs_lagr(glrws, glrks, glrzs, glrs, glracc): (
+  glrs >= len(glrws) ? glracc : _gp_gs_lagr(glrws, glrks, glrzs, glrs + 1, glracc + glrws[glrs] * glrzs[glrks[glrs]])
+)
+-- the NSIM simulated G*i of a unit, in the order of p: its own value stays, its other neighbours are drawn
+fn _gp_gs_sims(gssa, gssxs, gsssk, gssg, gssws, gssk): (
+  [unnest [{a:gssa, xs:gssxs, sk:gsssk, g:gssg, ws:gssws, k:gssk}] | unnest p:=_st_range(g.nsim) with a, xs, sk, g, ws, k
+   | values (a + _gp_lp_sum(_gp_mulst(sk, g.bp[p]), g.pw, ws, g.zs, k)) / xs]
+)
+-- localG_perm's columns, from those of lisa_perm (_gp_lp1: the same moments, ranks and p-values)
+fn _gp_gs_1(gs1r, gs1g): (
+  _gp_gs_2(gs1g, _gp_lp1({id:gs1r.id, v:gs1r.v, ii:gs1g, quadrant:null, g:gs1r.g},
+                         _gp_gs_sims(gs1r.wii * gs1r.v, gs1r.g.xs, gs1r.sk, gs1r.g, gs1r.ws, gs1r.k)))
+)
+fn _gp_gs_2(gs2g, gs2l): (
+  {id:gs2l.id, v:gs2l.v, g:gs2g, e_g:gs2l.e_ii, var_g:gs2l.var_ii, z:gs2l.z, p:gs2l.p, p_sim:gs2l.p_sim,
+   p_folded:gs2l.p_folded, skewness:gs2l.skewness, kurtosis:gs2l.kurtosis}
+)
+-- a unit without a neighbour other than itself: G*i is its share, no simulation (R: no variance)
+fn _gp_gs_island(gsir): (
+  {id:gsir.id, v:gsir.v, g:gsir.wii * gsir.v / gsir.g.xs, e_g:null, var_g:null, z:null, p:null, p_sim:null,
+   p_folded:null, skewness:null, kurtosis:null}
+)
+
+-- ---------------------------------------------------------------- adjusted p-values
+--
+-- As stats::p.adjust, n the number of non-null p:
+--   BH    q_(i) = min(1, min over j >= i of n / j × p_(j)), the p sorted in increasing order (step-up);
+--   holm  q_(i) = min(1, max over j <= i of (n - j + 1) × p_(j)) (step-down).
+-- The running minimum and maximum are computed by doubling (log2 n passes over the sorted array), so p_adjust
+-- takes at most 1,048,576 tests.
+op p_adjust METHOD: (
+  count {r:this, k}
+  | values {k, r, p:_gp_pa_p(r)}
+  | fork
+    ( where is_error(p) | values {k, o:p} )
+    ( where not is_error(p) and p is null | values {k, o:{...r, p_adj:null}} )
+    ( where not is_error(p) and p is not null
+      -- m numbers the tests from 0
+      | count {q:this, m}
+      | values {k:q.k, r:q.r, p:q.p, m:m - 1}
+      | fork
+        ( values {c:0, q:this} )
+        ( sort p, m | aggregate ps:=collect({p, m}) | values {c:0, a:_gp_pa(ps, METHOD)} )
+      | join as {X, A} on X.c = A.c
+      | where not (is_error(A.a) and X.q.m > 0)
+      | values is_error(A.a) ? {k:0, o:A.a} : {k:X.q.k, o:{...X.q.r, p_adj:A.a.q[A.a.rank[X.q.m]]}} )
+  | sort k
+  | values o
+)
+fn _gp_pa_p(gpar): (
+  is_error(gpar.p) ? error({message:"spatial.p_adjust: a field p is expected", on:gpar})
+    : gpar.p is null ? null
+    : not _gp_num(gpar.p) or gpar.p < 0 or gpar.p > 1
+      ? error({message:"spatial.p_adjust: p must be a number from 0 to 1", on:gpar})
+    : gpar.p::float64
+)
+-- the adjusted values q in the order of p (ties by m), and rank: the place of each m in that order
+fn _gp_pa(gpaps, gpam): (
+  gpam != "BH" and gpam != "fdr" and gpam != "holm"
+    ? error({message:"spatial.p_adjust: METHOD is \"BH\", \"fdr\" or \"holm\"", on:gpam})
+    : len(gpaps) > 1048576 ? error({message:"spatial.p_adjust: more than 1,048,576 p-values", on:len(gpaps)})
+    : _gp_pa2([unnest gpaps | sort p, m], gpam == "holm")
+)
+fn _gp_pa2(gpa2s, gpa2h): (
+  {q:gpa2h ? _gp_pa_cmax([unnest [{s:gpa2s}] | unnest i:=_st_range(len(s)) with s | values least(1.0, (len(s) - i) * s[i].p)], 1)
+           : _gp_pa_cmin([unnest [{s:gpa2s}] | unnest i:=_st_range(len(s)) with s | values least(1.0, len(s) * 1.0 / (i + 1) * s[i].p)], 1),
+   rank:_gp_pa_rank(gpa2s)}
+)
+-- rank[m] = the place of m in the sorted order
+fn _gp_pa_rank(gprs): (
+  [unnest [{s:gprs}] | unnest i:=_st_range(len(s)) with s | values {m:s[i].m, i} | sort m | values i]
+)
+-- the minimum of a[i:] for every i (a running minimum from the end), by doubling
+fn _gp_pa_cmin(gpcna, gpcns): (
+  gpcns >= len(gpcna) ? gpcna
+    : _gp_pa_cmin([unnest [{a:gpcna, s:gpcns}] | unnest i:=_st_range(len(a)) with a, s
+                   | values i + s < len(a) ? least(a[i], a[i + s]) : a[i]], gpcns * 2)
+)
+-- the maximum of a[:i + 1] for every i (a running maximum), by doubling
+fn _gp_pa_cmax(gpcxa, gpcxs): (
+  gpcxs >= len(gpcxa) ? gpcxa
+    : _gp_pa_cmax([unnest [{a:gpcxa, s:gpcxs}] | unnest i:=_st_range(len(a)) with a, s
+                   | values i >= s ? greatest(a[i], a[i - s]) : a[i]], gpcxs * 2)
 )

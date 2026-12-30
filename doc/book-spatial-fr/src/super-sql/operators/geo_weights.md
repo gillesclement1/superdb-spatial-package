@@ -11,6 +11,7 @@ et calculent le décalage spatial
 spatial.weights_contig <wid>, <queen>
 spatial.weights_knn <wid>, <layer>, <k>
 spatial.weights_dist <wid>, <layer>, <d1>, <d2>, <alpha>
+spatial.weights_hex <wid>, <k>
 spatial.weights_self <wid>
 spatial.weights_row
 spatial.spatial_lag <wid>
@@ -19,6 +20,7 @@ spatial.spatial_lag <wid>
 spatial.weights_contig   entrée: {id: any, geometry: Polygon | MultiPolygon}
 spatial.weights_knn      entrée: {pid: any, lon: float64, lat: float64}     (points de la couche, préparés par spatial.prepare_knn)
 spatial.weights_dist     entrée: {pid: any, lon: float64, lat: float64}     (les mêmes)
+spatial.weights_hex      entrée: {id: any, c: int64, r: int64}              (hexagones de spatial.hex_cell, d'une même taille)
 spatial.weights_self     entrée: {id: any}
                      sortie: {wid: string, i, j, w: float64}            (à charger dans geo_weights)
 spatial.weights_row      entrée: {wid, i, j, w}  sortie: {wid, i, j, w}     (w divisé par la somme de sa ligne)
@@ -28,16 +30,18 @@ spatial.spatial_lag      entrée: {id: any, v: number}  sortie: {id, v: float64,
 Bibliothèque : `geo-stats.spq` (avec `geo-types.spq`, `geo.spq` et `geo-knn.spq`). Équivalents R : `spdep::poly2nb`,
 `knearneigh` + `knn2nb`, `dnearneigh`, `include.self`, `nb2listw` (styles `"B"` et `"W"`), `nb2listwdist` (type
 `"idw"`), `lag.listw`. PostGIS n'offre pas d'équivalent : une autojointure avec `ST_Touches` ou `ST_DWithin` produit
-uniquement les paires, sans pondérations.
+uniquement les paires, sans pondérations. `spatial.weights_hex` se trouve dans `geo-hex.spq` (avec `geo-types.spq`,
+`st.spq` et `st-extra.spq`) ; son équivalent R est `poly2nb` sur les hexagones pour un anneau, `nblag` et
+`nblag_cumul` pour davantage.
 
 ## En un coup d'œil {#at-a-glance}
 
 | | |
 |---|---|
 | Unités | `w` : 1 (binaire), ou `d^-alpha` avec `d` en mètres ; `<d1>`, `<d2>` : mètres ; `lag` : l'unité de `v` ; `nn` : un nombre |
-| Hypothèse sur les coordonnées | longitude et latitude : `spatial.weights_contig` compare les sommets sur une grille de 1e-7 degré, `spatial.weights_knn` et `spatial.weights_dist` mesurent des distances géodésiques sur l'ellipsoïde |
-| Cas limites | une unité sans ligne est une île (`lag` 0, `nn` 0) ; deux points au même endroit avec `<alpha>` positif : une ligne d'erreur (un poids infini) ; une ligne dont les poids totalisent 0 conserve des poids nuls ; une valeur nulle transmise à `spatial.spatial_lag` : écartée et renvoyée comme une erreur |
-| Limites | `<k>` de 1 à 100, et la relation des k plus proches n'est pas symétrique ; des polygones qui se touchent le long d'une arête sans en partager les sommets ne sont pas voisins ; les égalités à la k-ième distance se départagent autrement que dans spdep ; avec `spatial.weights_dist`, le nombre de paires croît comme le carré de la distance |
+| Hypothèse sur les coordonnées | longitude et latitude : `spatial.weights_contig` compare les sommets sur une grille de 1e-7 degré, `spatial.weights_knn` et `spatial.weights_dist` mesurent des distances géodésiques sur l'ellipsoïde ; `spatial.weights_hex` ne lit que la colonne et la rangée des hexagones |
+| Cas limites | une unité sans ligne est une île (`lag` 0, `nn` 0) ; deux points au même endroit avec `<alpha>` positif : une ligne d'erreur (un poids infini) ; une ligne dont les poids totalisent 0 conserve des poids nuls ; une valeur nulle transmise à `spatial.spatial_lag` : écartée et renvoyée comme une erreur ; deux lignes pour le même hexagone dans `spatial.weights_hex` : une ligne d'erreur |
+| Limites | `<k>` de 1 à 100 pour `spatial.weights_knn` (la relation n'est pas symétrique), de 1 à 50 anneaux pour `spatial.weights_hex` ; des polygones qui se touchent le long d'une arête sans en partager les sommets ne sont pas voisins ; les égalités à la k-ième distance se départagent autrement que dans spdep ; avec `spatial.weights_dist`, le nombre de paires croît comme le carré de la distance |
 | Lire le résultat | avec des pondérations standardisées par ligne, `lag` est la moyenne des valeurs des voisins ; les statistiques appliquent les pondérations telles qu'enregistrées : construisez-les et standardisez-les donc sur les unités analysées |
 | Voir aussi | [Pondérations spatiales](../statistiques/weights.md), [spatial.knn](geo_knn.md), [spatial.moran, spatial.lisa](geo_moran.md) |
 
@@ -77,6 +81,17 @@ ligne d'erreur, puisque le poids serait infini. `nb2listwdist(…, type = "idw",
 kilomètres : ses poids valent 1000^alpha fois ceux du package, et redeviennent identiques une fois standardisés
 par ligne. Dans les zones denses, le nombre de paires croît comme le carré de la distance : à 50 km, les 3 617 écoles
 du Québec forment 2,2 millions de paires (5 s, 0,8 Go).
+
+**`spatial.weights_hex <wid>, <k>`** relie les hexagones d'une grille de [spatial.hex_cell](geo_hex.md) situés à `<k>`
+anneaux au plus de chacun (1 ≤ k ≤ 50), avec un poids de 1 : 6 voisins pour `<k>` 1, 18 pour 2, `3 k (k + 1)` en tout,
+moins en bordure des hexagones fournis. Seules les lignes fournies comptent : un hexagone de l'anneau absent des lignes
+n'est pas un voisin (fournissez aussi les hexagones à 0, tirés de [spatial.scan](geo_scan.md)). Aucune géométrie n'est
+lue : dans les coordonnées axiales de la grille, `q = c - (r - r mod 2) / 2`, les voisins de `(q, r)` sont les hexagones
+`(q + dq, r + dr)` pour lesquels `max(|dq|, |dr|, |dq + dr|)` va de 1 à `<k>` ; les hexagones doivent tous avoir la même
+taille. Le premier anneau correspond à la contiguïté de type reine sur les contours (`spatial.weights_contig` sur
+`spatial.hex_polygon` donne les mêmes paires), et les deux anneaux de 19 hexagones, l'hexagone compris, forment le
+voisinage habituel de [spatial.gi_star](geo_gi.md) sur une grille. Un hexagone n'est pas son propre voisin :
+`spatial.gi_star` et [spatial.gi_star_perm](geo_gi_star_perm.md) le comptent quand même, avec un poids de 1.
 
 **`spatial.weights_self <wid>`** fait de chaque id, à partir de lignes `{id}`, son propre voisin (`include.self`), avec
 un poids de 1. Chargez ces lignes avec une matrice avant d'appliquer [spatial.gi_star](geo_gi.md) sur des pondérations
@@ -162,6 +177,35 @@ super db -attach ~/lake -s -c "import spatial from quartiers | where id == 1 | v
 
 À cette latitude, les centres sont distants de 763 m d'est en ouest et de 1 112 m du nord au sud ; la diagonale,
 1 348 m, dépasse 1 200 m.
+
+---
+
+Les hexagones d'un bloc de 5 × 5, désignés par leur colonne et leur rangée : les six voisins de l'hexagone du milieu,
+puis le nombre de voisins à deux anneaux au plus, au milieu, dans un coin et sur un bord :
+
+```mdtest-command dir=lib
+super -s -c "import spatial
+  unnest [0, 1, 2, 3, 4] | values {c:this} | unnest r:=[0, 1, 2, 3, 4] with c | values {id:f'{c}_{r}', c, r}
+  | spatial.weights_hex 'hex1', 1 | where i == '2_2' | values j"
+super -s -c "import spatial
+  unnest [0, 1, 2, 3, 4] | values {c:this} | unnest r:=[0, 1, 2, 3, 4] with c | values {id:f'{c}_{r}', c, r}
+  | spatial.weights_hex 'hex2', 2 | aggregate n:=count() by i | where i in ['2_2', '0_0', '2_3'] | sort i"
+```
+```mdtest-output
+"1_1"
+"1_2"
+"1_3"
+"2_1"
+"2_3"
+"3_2"
+{i:"0_0",n:6}
+{i:"2_2",n:18}
+{i:"2_3",n:15}
+```
+
+La rangée 2 est paire : ses voisins des rangées du dessus et du dessous sont dans les colonnes 1 et 2. Les rangées
+impaires sont décalées d'une demi-colonne vers l'est, et leurs voisins du dessus et du dessous sont dans les colonnes
+`c` et `c + 1`.
 
 ## Usages courants {#common-uses}
 

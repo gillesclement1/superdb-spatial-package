@@ -15,6 +15,17 @@ Each entry sorts its items under the same headings, those that apply:
 - **Fixed**: wrong results corrected; those that came without an error are also in the table below;
 - **Limits**: what is known not to work yet.
 
+## 3.1.0 (prototype), 2026-12-29: hot spots on a grid of hexagons
+
+**New**
+- [spatial.gi_star_perm](super-sql/operators/geo_gi_star_perm.md): G*i with p-values from conditional permutations
+  (spdep's `localG_perm`), for rare or skewed counts, where the normal p-values of `spatial.gi_star` are too optimistic.
+- [spatial.p_adjust](super-sql/operators/geo_p_adjust.md): p-values adjusted for multiple tests, Benjamini-Hochberg
+  and Holm (R's `p.adjust`, the same values).
+- [spatial.weights_hex](super-sql/operators/geo_weights.md): the weights of a grid of hexagons up to K rings, from the
+  column and row of each hexagon, without geometry.
+- [spatial.hex_cell_xy](super-sql/operators/geo_hex.md): the hexagon of a point already in Québec Lambert.
+
 ## 3.0.0 (prototype), 2026-12-29: two packages, `spatial` and `postgis`
 
 A prototype, in its own repository, superdb-spatial-package, for SuperDB with packages

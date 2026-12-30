@@ -17,7 +17,7 @@ same numbers as R, computed in SuperSQL on the rows of a database.
 
 > [!NOTE]
 > **Under `super db` only.**  The neighbours of a layer are prepared once, as a table, and every statistic reads
-> them.  The operators that take a set of weights (spatial.spatial_lag, spatial.moran, spatial.lisa, spatial.moran_mc, spatial.lisa_perm, spatial.geary, spatial.joincount, spatial.lee, spatial.gi, spatial.gi_star, spatial.eb_rate, spatial.emerging_hotspots), [spatial.weights_knn and spatial.weights_dist](../operators/geo_weights.md) and [spatial.kde](../operators/geo_kde.md) read tables of the database (geo_weights, geo_knn_points, geo_knn_counts): they run under
+> them.  The operators that take a set of weights (spatial.spatial_lag, spatial.moran, spatial.lisa, spatial.moran_mc, spatial.lisa_perm, spatial.geary, spatial.joincount, spatial.lee, spatial.gi, spatial.gi_star, spatial.gi_star_perm, spatial.eb_rate, spatial.emerging_hotspots), [spatial.weights_knn and spatial.weights_dist](../operators/geo_weights.md) and [spatial.kde](../operators/geo_kde.md) read tables of the database (geo_weights, geo_knn_points, geo_knn_counts): they run under
 > `super db`, and under `super -c` the query stops with an error (see
 > [Queries on Files, Queries on a Database](../queries.md#queries-on-files-queries-on-a-database)).
 

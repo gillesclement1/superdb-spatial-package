@@ -27,7 +27,7 @@ Bibliothèque : `geo-stats.spq` (avec `geo-types.spq`, `geo.spq` et `geo-knn.sp
 | Cas limites | `z` et `p` valent null quand la variance est nulle : une île pour `spatial.gi` ; pour `spatial.gi_star`, une unité qui a toutes les unités pour voisines ; des valeurs toutes égales ; une valeur null ou NaN : écartée et renvoyée sous forme d'erreur, mais encore comptée dans les sommes de ligne de ses voisins |
 | Limites | les valeurs doivent être des comptes ou des montants positifs, car G représente une part de leur total |
 | Lire le résultat | un `z` positif signale un point chaud (des valeurs élevées autour de l'unité) ; un `z` négatif, un point froid |
-| Voir aussi | [spatial.weights_self](geo_weights.md) pour `spatial.gi_star` sur des pondérations standardisées, [spatial.emerging_hotspots](geo_emerging_hotspots.md), [Points chauds et taux](../statistiques/hotspots.md) |
+| Voir aussi | [spatial.gi_star_perm](geo_gi_star_perm.md) pour des valeurs p par permutation, [spatial.p_adjust](geo_p_adjust.md) pour de nombreuses unités, [spatial.weights_self](geo_weights.md) pour `spatial.gi_star` sur des pondérations standardisées, [spatial.weights_hex](geo_weights.md) sur une grille d'hexagones, [spatial.emerging_hotspots](geo_emerging_hotspots.md), [Points chauds et taux](../statistiques/hotspots.md) |
 
 ## Description {#description}
 

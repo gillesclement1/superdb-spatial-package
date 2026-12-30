@@ -70,8 +70,10 @@ it, for a reader new to spatial data.
 |---|---|---|
 | know whether similar values sit next to each other | [spatial.moran, spatial.lisa](super-sql/operators/geo_moran.md), by permutation [spatial.moran_mc](super-sql/operators/geo_moran_mc.md), [spatial.geary](super-sql/operators/geo_geary.md) | [Spatial Autocorrelation](super-sql/statistiques/autocorrelation.md) |
 | decide which areas count as neighbours, and with what weight | [spatial.weights_*](super-sql/operators/geo_weights.md) | [Spatial Weights](super-sql/statistiques/weights.md) |
+| the neighbours of each hexagon of a grid, up to K rings | [spatial.weights_hex](super-sql/operators/geo_weights.md) | [Spatial Weights](super-sql/statistiques/weights.md) |
 | the same question for a category (deprived or not) or for two variables | [spatial.joincount](super-sql/operators/geo_joincount.md), [spatial.lee](super-sql/operators/geo_lee.md) | [Spatial Autocorrelation](super-sql/statistiques/autocorrelation.md) |
-| find hot spots | [spatial.gi_star](super-sql/operators/geo_gi.md) | [Hot Spots and Rates](super-sql/statistiques/hotspots.md) |
+| find hot spots | [spatial.gi_star](super-sql/operators/geo_gi.md), by permutation [spatial.gi_star_perm](super-sql/operators/geo_gi_star_perm.md) | [Hot Spots and Rates](super-sql/statistiques/hotspots.md) |
+| keep only the spots that remain once thousands of units are tested | [spatial.p_adjust](super-sql/operators/geo_p_adjust.md) | [Hot Spots and Rates](super-sql/statistiques/hotspots.md) |
 | see how hot spots change from year to year | [spatial.emerging_hotspots](super-sql/operators/geo_emerging_hotspots.md) | [Hot Spots and Rates](super-sql/statistiques/hotspots.md) |
 | compare rates of places with small populations | [spatial.eb_rate](super-sql/operators/geo_eb_rate.md) | [Hot Spots and Rates](super-sql/statistiques/hotspots.md) |
 | map where points are dense | [spatial.kde](super-sql/operators/geo_kde.md) | [Point Patterns](super-sql/statistiques/points.md) |

@@ -1,0 +1,58 @@
+-- hex_cell_xy: an integer size, the origin
+{s:1.,id:"0_0",c:0,r:0}
+-- weights_hex: K 0, K 51, K 1.5 (one error each)
+error({message:"spatial.weights_hex: K must be an integer from 1 to 50",on:0})
+-- 
+error({message:"spatial.weights_hex: K must be an integer from 1 to 50",on:51})
+-- 
+error({message:"spatial.weights_hex: K must be an integer from 1 to 50",on:1.5})
+-- weights_hex: c not an integer, a null id, a hexagon twice
+{wid:"e",i:3,j:5,w:1.}
+{wid:"e",i:4,j:5,w:1.}
+{wid:"e",i:5,j:3,w:1.}
+{wid:"e",i:5,j:4,w:1.}
+error({message:"spatial.weights_hex: two rows for the same hexagon (c, r)",on:{c:2,r:0,n:2}})
+error({message:"spatial.weights_hex: c and r must be integers (spatial.hex_cell)",on:{id:1,c:0.5,r:0}})
+error({message:"spatial.weights_hex: null id",on:{id:null,c:1,r:0}})
+-- weights_hex: negative rows, odd and even
+{wid:"e",i:"a",j:"b",w:1.}
+{wid:"e",i:"a",j:"c",w:1.}
+{wid:"e",i:"a",j:"d",w:1.}
+{wid:"e",i:"b",j:"a",w:1.}
+{wid:"e",i:"b",j:"c",w:1.}
+{wid:"e",i:"b",j:"d",w:1.}
+{wid:"e",i:"c",j:"a",w:1.}
+{wid:"e",i:"c",j:"b",w:1.}
+{wid:"e",i:"d",j:"a",w:1.}
+{wid:"e",i:"d",j:"b",w:1.}
+-- p_adjust: an unknown method (one error)
+error({message:"spatial.p_adjust: METHOD is \"BH\", \"fdr\" or \"holm\"",on:"bonferroni"})
+-- p_adjust: p beyond 1, negative, a string, NaN, missing; the others adjusted among themselves
+error({message:"spatial.p_adjust: p must be a number from 0 to 1",on:{id:1,p:1.5}})
+error({message:"spatial.p_adjust: p must be a number from 0 to 1",on:{id:2,p:-0.1}})
+error({message:"spatial.p_adjust: p must be a number from 0 to 1",on:{id:3,p:"0.1"}})
+error({message:"spatial.p_adjust: p must be a number from 0 to 1",on:{id:4,p:NaN}})
+error({message:"spatial.p_adjust: a field p is expected",on:{id:5}})
+{id:6,p:0.01,p_adj:0.02}
+{id:7,p:0.02,p_adj:0.02}
+{id:8,p:null,p_adj:null}
+-- p_adjust: no p at all
+{id:1,p:null,p_adj:null}
+-- p_adjust: an integer p
+{p:0,p_adj:0.}
+{p:1,p_adj:1.}
+-- gi_star_perm: NSIM 0, seed 0 (one error each)
+error({message:"spatial.gi_star_perm: NSIM must be an integer between 1 and 9999",on:0})
+-- 
+error({message:"spatial.gi_star_perm: the seed must be an integer >= 1",on:0})
+-- gi_star_perm: the island 82 (no simulation: nulls)
+{id:82,v:2.,g:0.017543859649122806,e_g:null,var_g:null,z:null,p:null,p_sim:null,p_folded:null,skewness:null,kurtosis:null}
+-- gi_star_perm: all the values equal
+error({message:"spatial.gi_star_perm: all the values are equal (variance 0)",on:82})
+-- gi_star_perm: values that sum to 0
+error({message:"spatial.gi_star_perm: the values sum to 0 (G*i is a share of their sum: not defined)",on:82})
+-- gi_star_perm: two units
+error({message:"spatial.gi_star_perm: fewer than 3 units",on:2})
+-- gi_star_perm: a null value (an error), the 82 others tested
+{e:false,n:82}
+{e:true,n:1}

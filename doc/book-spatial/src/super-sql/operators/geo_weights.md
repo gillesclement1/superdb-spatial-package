@@ -10,6 +10,7 @@ Spatial weights: which units are neighbours, with what weight, kept in a table; 
 spatial.weights_contig <wid>, <queen>
 spatial.weights_knn <wid>, <layer>, <k>
 spatial.weights_dist <wid>, <layer>, <d1>, <d2>, <alpha>
+spatial.weights_hex <wid>, <k>
 spatial.weights_self <wid>
 spatial.weights_row
 spatial.spatial_lag <wid>
@@ -18,6 +19,7 @@ spatial.spatial_lag <wid>
 spatial.weights_contig   input:  {id: any, geometry: Polygon | MultiPolygon}
 spatial.weights_knn      input:  {pid: any, lon: float64, lat: float64}     (points of the layer, prepared by spatial.prepare_knn)
 spatial.weights_dist     input:  {pid: any, lon: float64, lat: float64}     (the same)
+spatial.weights_hex      input:  {id: any, c: int64, r: int64}              (hexagons of spatial.hex_cell, one size)
 spatial.weights_self     input:  {id: any}
                      output: {wid: string, i, j, w: float64}            (to load into geo_weights)
 spatial.weights_row      input:  {wid, i, j, w}  output: {wid, i, j, w}     (w divided by the sum of its row)
@@ -27,16 +29,18 @@ spatial.spatial_lag      input:  {id: any, v: number}  output: {id, v: float64, 
 Library: `geo-stats.spq` (with `geo-types.spq`, `geo.spq` and `geo-knn.spq`).  Equivalents in R: `spdep::poly2nb`,
 `knearneigh` + `knn2nb`, `dnearneigh`, `include.self`, `nb2listw` (styles `"B"` and `"W"`),
 `nb2listwdist` (type `"idw"`), `lag.listw`.  No equivalent in PostGIS (a self-join with `ST_Touches` or
-`ST_DWithin` gives the pairs, nothing more).
+`ST_DWithin` gives the pairs, nothing more).  `spatial.weights_hex` is in `geo-hex.spq` (with `geo-types.spq`,
+`st.spq` and `st-extra.spq`); its R equivalent is `poly2nb` on the hexagons for one ring, `nblag` and
+`nblag_cumul` for more.
 
 ## At a Glance
 
 | | |
 |---|---|
 | Units | `w`: 1 (binary), or `d^-alpha` with `d` in metres; `<d1>`, `<d2>`: metres; `lag`: the units of `v`; `nn`: a count |
-| Coordinate assumption | longitude and latitude: `spatial.weights_contig` compares vertices on a grid of 1e-7 degree, `spatial.weights_knn` and `spatial.weights_dist` measure geodesic distances on the ellipsoid |
-| Edge cases | a unit without a row is an island (`lag` 0, `nn` 0); two points at the same place with `<alpha>` above 0: an error row (an infinite weight); a row whose weights sum to 0 keeps weights 0; a null value given to `spatial.spatial_lag`: left out, given back as an error |
-| Limitations | `<k>` from 1 to 100, and the k nearest relation is not symmetric; polygons that touch along an edge without sharing its vertices are not neighbours; ties at the k-th distance are broken differently from spdep; with `spatial.weights_dist`, the number of pairs grows as the square of the distance |
+| Coordinate assumption | longitude and latitude: `spatial.weights_contig` compares vertices on a grid of 1e-7 degree, `spatial.weights_knn` and `spatial.weights_dist` measure geodesic distances on the ellipsoid; `spatial.weights_hex` reads only the column and row of the hexagons |
+| Edge cases | a unit without a row is an island (`lag` 0, `nn` 0); two points at the same place with `<alpha>` above 0: an error row (an infinite weight); a row whose weights sum to 0 keeps weights 0; a null value given to `spatial.spatial_lag`: left out, given back as an error; two rows for the same hexagon in `spatial.weights_hex`: an error row |
+| Limitations | `<k>` from 1 to 100 for `spatial.weights_knn` (the relation is not symmetric), from 1 to 50 rings for `spatial.weights_hex`; polygons that touch along an edge without sharing its vertices are not neighbours; ties at the k-th distance are broken differently from spdep; with `spatial.weights_dist`, the number of pairs grows as the square of the distance |
 | How to read the result | with row-standardised weights, `lag` is the mean of the neighbours' values; the statistics use the weights as stored, so build and standardise them on the units analysed |
 | Related | [Spatial Weights](../statistiques/weights.md), [spatial.knn](geo_knn.md), [spatial.moran, spatial.lisa](geo_moran.md) |
 
@@ -71,6 +75,17 @@ between `<d1>` and `<d2>` metres, bounds included (`dnearneigh(…, d1, d2)` in 
 the same place then give an error row: an infinite weight).  spdep's `nb2listwdist(…, type = "idw", longlat =
 TRUE)` measures in kilometres: its weights are 1000^alpha times these, and the same once standardised by row.  The number of pairs grows as the square of the distance in dense
 areas: 2.2 million pairs for the 3,617 schools of Québec at 50 km (5 s, 0.8 GB).
+
+**`spatial.weights_hex <wid>, <k>`**: the hexagons of a grid of [spatial.hex_cell](geo_hex.md) within `<k>` rings of
+each one (1 ≤ k ≤ 50), weights 1: 6 neighbours at `<k>` 1, 18 at 2, `3 k (k + 1)` in all, fewer at the edge of the
+hexagons given.  Only the rows given count: a hexagon of the ring that is not among them is no neighbour (give the
+hexagons with 0 too, from [spatial.scan](geo_scan.md)).  No geometry is read: in the axial coordinates of the grid,
+`q = c - (r - r mod 2) / 2`, the neighbours of `(q, r)` are the hexagons `(q + dq, r + dr)` with `max(|dq|, |dr|,
+|dq + dr|)` from 1 to `<k>`; the hexagons must all have the same size.  The ring 1 is queen contiguity on the
+outlines (`spatial.weights_contig` on `spatial.hex_polygon` gives the same pairs), and the
+two rings of 19 hexagons with the hexagon itself are the usual neighbourhood of [spatial.gi_star](geo_gi.md) on a
+grid.  A hexagon is not its own neighbour: `spatial.gi_star` and [spatial.gi_star_perm](geo_gi_star_perm.md) count it
+anyway, with weight 1.
 
 **`spatial.weights_self <wid>`**: rows `{id}` give each id as its own neighbour (`include.self`), weight 1, to load
 with a matrix before [spatial.gi_star](geo_gi.md) with standardised weights.
@@ -150,6 +165,34 @@ super db -attach ~/lake -s -c "import spatial from quartiers | where id == 1 | v
 
 The centres are 763 m apart east-west and 1 112 m north-south at this latitude; the diagonal, 1 348 m, is beyond
 1 200 m.
+
+---
+
+Hexagons of a block of 5 × 5, by their column and row: the six neighbours of the hexagon in the middle, then the
+number of neighbours within two rings, in the middle, in a corner and on an edge:
+
+```mdtest-command dir=lib
+super -s -c "import spatial
+  unnest [0, 1, 2, 3, 4] | values {c:this} | unnest r:=[0, 1, 2, 3, 4] with c | values {id:f'{c}_{r}', c, r}
+  | spatial.weights_hex 'hex1', 1 | where i == '2_2' | values j"
+super -s -c "import spatial
+  unnest [0, 1, 2, 3, 4] | values {c:this} | unnest r:=[0, 1, 2, 3, 4] with c | values {id:f'{c}_{r}', c, r}
+  | spatial.weights_hex 'hex2', 2 | aggregate n:=count() by i | where i in ['2_2', '0_0', '2_3'] | sort i"
+```
+```mdtest-output
+"1_1"
+"1_2"
+"1_3"
+"2_1"
+"2_3"
+"3_2"
+{i:"0_0",n:6}
+{i:"2_2",n:18}
+{i:"2_3",n:15}
+```
+
+Row 2 is even: its neighbours in the rows above and below are in columns 1 and 2.  The odd rows are shifted half a
+column east, and their neighbours above and below are in columns `c` and `c + 1`.
 
 ## Common uses
 

@@ -27,7 +27,7 @@ zero.policy = TRUE)`, its `internals` attribute for `g`, `e_g` and `var_g`; `spa
 | Edge cases | `z` and `p` null when the variance is 0: an island for `spatial.gi`; for `spatial.gi_star`, a unit whose neighbours are all the units; values all equal; a null or NaN value: left out, given back as an error, but still counted in its neighbours' row sums |
 | Limitations | the values should be positive counts or amounts: G is a share of their total |
 | How to read the result | a positive `z` is a hot spot (high values around the unit), a negative one a cold spot |
-| Related | [spatial.weights_self](geo_weights.md) for `spatial.gi_star` on standardised weights, [spatial.emerging_hotspots](geo_emerging_hotspots.md), [Hot Spots and Rates](../statistiques/hotspots.md) |
+| Related | [spatial.gi_star_perm](geo_gi_star_perm.md) for p-values by permutation, [spatial.p_adjust](geo_p_adjust.md) for many units, [spatial.weights_self](geo_weights.md) for `spatial.gi_star` on standardised weights, [spatial.weights_hex](geo_weights.md) on a grid of hexagons, [spatial.emerging_hotspots](geo_emerging_hotspots.md), [Hot Spots and Rates](../statistiques/hotspots.md) |
 
 ## Description
 

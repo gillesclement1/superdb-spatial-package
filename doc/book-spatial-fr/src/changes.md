@@ -17,6 +17,18 @@ Chaque entrée regroupe ses éléments sous les intertitres suivants, selon le c
   le tableau ci-dessous ;
 - **Limites** : ce qui, à notre connaissance, ne fonctionne pas encore.
 
+## 3.1.0 (prototype), 2026-12-29 : points chauds sur une grille d'hexagones {#310-prototype-2026-12-29-hot-spots-on-a-grid-of-hexagons}
+
+**Nouveau**
+- [spatial.gi_star_perm](super-sql/operators/geo_gi_star_perm.md) : le G*i avec des valeurs p tirées de permutations
+  conditionnelles (le `localG_perm` de spdep), pour des comptes rares ou asymétriques, là où les valeurs p normales de
+  `spatial.gi_star` sont trop optimistes.
+- [spatial.p_adjust](super-sql/operators/geo_p_adjust.md) : des valeurs p ajustées pour des tests multiples,
+  Benjamini-Hochberg et Holm (le `p.adjust` de R, aux mêmes valeurs).
+- [spatial.weights_hex](super-sql/operators/geo_weights.md) : les pondérations d'une grille d'hexagones jusqu'à K
+  anneaux, tirées de la colonne et de la rangée de chaque hexagone, sans géométrie.
+- [spatial.hex_cell_xy](super-sql/operators/geo_hex.md) : l'hexagone d'un point déjà en Lambert du Québec.
+
 ## 3.0.0 (prototype), 2026-12-29 : deux packages, `spatial` et `postgis` {#300-prototype-2026-12-29-two-packages-spatial-and-postgis}
 
 Un prototype, dans son propre dépôt, superdb-spatial-package, pour SuperDB avec les packages
